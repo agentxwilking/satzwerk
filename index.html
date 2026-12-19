@@ -1,0 +1,1675 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0e12">
+<title>Satzwerk – Englisch in ganzen Sätzen</title>
+<meta name="description" content="Englisch in natürlichen Sätzen sprechen, schreiben und verstehen – mit Spaced Repetition, offline und ohne Konto.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Satzwerk">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --bg:#0c0e12; --surface:#151820; --surface2:#1d212b; --line:#2b313d; --line2:#3a4252;
+  --text:#eceef2; --muted:#a7adba; --accent:#7dd3fc; --accent-ink:#04131c;
+  --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --again:#f87171; --hard:#fbbf24; --good:#4ade80; --easy:#c4a5ff;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:150px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:12px 14px calc(28px + env(safe-area-inset-bottom))}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+button,input,select,textarea{font:inherit;color:inherit}
+kbd{font:600 .72rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:2px 5px;color:var(--muted);background:var(--bg)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top h1{font-size:1.05rem;margin:0;letter-spacing:.02em}
+.top h1 span{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-width:0}
+.stat b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums;line-height:1.3}
+.stat span{display:block;font-size:.72rem;color:var(--muted);line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn:hover:not(:disabled){border-color:#56607a}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:650}
+.btn.primary kbd{color:var(--accent-ink);background:transparent;border-color:rgba(4,19,28,.45)}
+.btn.danger{border-color:#7f3434;color:#ffc2c2}
+.btn.ghost{background:transparent}
+.btn.small{min-height:36px;padding:4px 10px;font-size:.9rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.playing{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.tab{min-height:48px;border:0;background:transparent;border-radius:9px;cursor:pointer;color:var(--muted);padding:4px 6px;line-height:1.2}
+.tab[aria-selected="true"]{background:var(--surface2);color:var(--text);box-shadow:inset 0 -3px 0 var(--accent);font-weight:600}
+.tab small{display:block;font-size:.68rem;opacity:.85;font-weight:400}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;align-items:flex-start}
+.toolbar>details{flex:1 1 100%}
+details.filter summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted)}
+details.filter summary::-webkit-details-marker{display:none}
+details.filter summary::before{content:"▸";color:var(--accent)}
+details.filter[open] summary::before{content:"▾"}
+details.filter summary b{color:var(--text);font-weight:600}
+.filterbox{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:10px 12px;background:var(--surface);margin-top:-6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);cursor:pointer;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--text);background:rgba(125,211,252,.12)}
+.chip[aria-pressed="true"]::before{content:"✓ ";color:var(--accent)}
+.grouplabel{font-size:.78rem;color:var(--muted);margin:0}
+.banner{border:1px solid var(--warn);background:rgba(251,191,36,.08);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.92rem}
+.banner.bad{border-color:var(--bad);background:rgba(248,113,113,.08)}
+.banner .row{margin-top:8px}
+.sprintbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--accent);border-radius:10px;padding:6px 10px;margin:10px 0;background:rgba(125,211,252,.07)}
+.sprintbar .time{font:700 1.3rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--accent);min-width:3.6em}
+.sprintbar .info{flex:1;font-size:.9rem;color:var(--muted)}
+.progress{height:4px;background:var(--line);border-radius:4px;overflow:hidden;flex-basis:100%}
+.progress i{display:block;height:100%;background:var(--accent);width:100%}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:360px;display:flex;flex-direction:column}
+.cardbody{display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.74rem;color:var(--muted)}
+.meta .pill{border:1px solid var(--line2);border-radius:999px;padding:1px 8px}
+.meta .pill.new{border-color:var(--accent);color:var(--accent)}
+.meta .count{margin-left:auto}
+.sit{color:var(--muted);font-size:.92rem;margin:0}
+.de{font-size:1.35rem;font-weight:600;line-height:1.35;margin:0}
+.de.small{font-size:1.05rem;font-weight:500;color:var(--muted)}
+.en{font-size:1.45rem;font-weight:650;line-height:1.35;margin:0;color:#fff}
+.label{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 2px}
+.block{margin:0}
+.why{border-left:3px solid var(--accent);padding:2px 0 2px 10px;margin:0;color:#d6d9e0}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grow{flex:1}
+.spacer{flex:1}
+.note{border:1px dashed var(--line2);border-radius:10px;padding:8px 10px;font-size:.88rem;color:var(--muted)}
+.note.warn{border-color:var(--warn);color:#ffe3a3}
+.answer{display:flex;flex-direction:column;gap:10px}
+input[type=text],input[type=search],textarea,select{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--text)}
+textarea{min-height:72px;resize:vertical}
+input[readonly]{opacity:.85}
+.verdict{font-weight:650;margin:0}
+.verdict.ok{color:var(--ok)} .verdict.typo{color:var(--warn)} .verdict.bad{color:var(--bad)} .verdict.neutral{color:var(--muted)}
+.diff{margin:0;line-height:2.1}
+.w{display:inline-block;padding:0 5px;border-radius:5px;margin:0 2px}
+.w.eq{background:rgba(74,222,128,.12)}
+.w.miss{border:1px dashed var(--bad);color:#ffb4b4}
+.w.miss::before{content:"+ ";font-weight:700}
+.w.extra{color:#ffb4b4;text-decoration:line-through}
+.w.extra::before{content:"− ";text-decoration:none;display:inline-block}
+.w.sub{background:rgba(248,113,113,.12)}
+.w.sub s{color:#ffb4b4}
+.w.typo{background:rgba(251,191,36,.12)}
+.w.typo u{text-decoration:underline wavy var(--warn);text-underline-offset:3px}
+.legend{font-size:.76rem;color:var(--muted);margin:0}
+.micbox{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.rec{display:inline-flex;align-items:center;gap:6px;color:var(--bad);font-weight:600}
+.rec::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.rec::before{animation:none}}
+.bigplay{min-height:96px;font-size:1.15rem}
+.center{text-align:center;align-items:center;justify-content:center}
+.ratewrap{position:sticky;bottom:0;margin:12px -16px -16px;padding:4px 16px calc(12px + env(safe-area-inset-bottom));background:var(--surface);box-shadow:0 -10px 14px -6px rgba(0,0,0,.55);border-radius:0 0 var(--radius) var(--radius);z-index:2}
+.ratehint{font-size:.78rem;color:var(--muted);margin:4px 0;min-height:1.2em}
+.rating{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rate{min-height:68px;border-radius:10px;border:1px solid var(--line2);border-top:4px solid var(--c);background:var(--surface2);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;line-height:1.15}
+.rate .rl{font-weight:650;font-size:.95rem}
+.rate .rp{font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.rate:disabled{opacity:.4;cursor:not-allowed}
+.rate:hover:not(:disabled){background:#252a36}
+.empty{display:flex;flex-direction:column;gap:12px;align-items:flex-start;justify-content:center;flex:1}
+.empty h2{margin:0;font-size:1.2rem}
+dialog{background:var(--surface);color:var(--text);border:1px solid var(--line2);border-radius:14px;padding:0;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 20px)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dlg{display:flex;flex-direction:column;max-height:calc(100dvh - 22px)}
+.dlghead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.dlghead h2{margin:0;font-size:1.1rem}
+.dlgbody{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.dlgfoot{padding:12px 14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px 12px;margin:0}
+legend{color:var(--muted);font-size:.85rem;padding:0 4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 12px;border:1px solid var(--line2);border-radius:10px;cursor:pointer}
+.seg input{width:18px;height:18px;accent-color:var(--accent)}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:.85rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.list li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.list .txt{flex:1;min-width:0}
+.list .txt b,.list .txt span{display:block;overflow-wrap:anywhere}
+.list .txt span{color:var(--muted);font-size:.88rem}
+.errors{color:#ffc2c2;margin:0;padding-left:18px}
+.muted{color:var(--muted)}
+footer.foot{margin-top:14px;font-size:.78rem;color:var(--muted)}
+@media (max-width:420px){
+  .wrap{padding:10px 10px calc(24px + env(safe-area-inset-bottom))}
+  .stat b{font-size:1rem}
+  .de{font-size:1.2rem}.en{font-size:1.25rem}
+  .rate .rl{font-size:.85rem}
+  .rate kbd{display:none}
+  .two{grid-template-columns:1fr}
+  .card{padding:12px}
+  .ratewrap{margin:10px -12px -12px;padding-left:12px;padding-right:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Satz<span>werk</span> <span class="sr-only">– Englisch in ganzen Sätzen</span></h1>
+    <div class="row">
+      <button class="btn small" id="btnCards" type="button" aria-haspopup="dialog">Eigene Karten</button>
+      <button class="btn small" id="btnSettings" type="button" aria-haspopup="dialog">Einstellungen</button>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Fortschritt">
+    <div class="stat"><b id="stStreak">0</b><span>Tage Streak</span></div>
+    <div class="stat"><b id="stLearned">0</b><span>Sätze gelernt</span></div>
+    <div class="stat"><b id="stDue">0</b><span id="stDueLbl">fällig heute</span></div>
+    <div class="stat"><b id="stRate">–</b><span>Treffer (selbst bewertet)</span></div>
+  </section>
+
+  <div id="banner" aria-live="polite"></div>
+
+  <div class="tabs" role="tablist" aria-label="Trainingsmodus">
+    <button class="tab" role="tab" id="tab-flash" data-mode="flash" type="button" aria-keyshortcuts="Alt+1">Flashcard<small>Alt+1</small></button>
+    <button class="tab" role="tab" id="tab-type" data-mode="type" type="button" aria-keyshortcuts="Alt+2">Tippen<small>Alt+2</small></button>
+    <button class="tab" role="tab" id="tab-listen" data-mode="listen" type="button" aria-keyshortcuts="Alt+3">Hören<small>Alt+3</small></button>
+  </div>
+
+  <div class="toolbar">
+    <details class="filter" id="filterDetails">
+      <summary id="filterSummary">Filter</summary>
+      <div class="filterbox">
+        <p class="grouplabel" id="lblPacks">Themenpakete (keins gewählt = alle)</p>
+        <div class="chips" id="packChips" role="group" aria-labelledby="lblPacks"></div>
+        <p class="grouplabel" id="lblLevels">Niveau (keins gewählt = alle)</p>
+        <div class="chips" id="levelChips" role="group" aria-labelledby="lblLevels"></div>
+        <button class="btn small ghost" id="btnFilterReset" type="button">Filter zurücksetzen</button>
+      </div>
+    </details>
+    <button class="btn" id="btnSprint" type="button">2-Minuten-Sprint starten</button>
+  </div>
+
+  <div class="sprintbar" id="sprintBar" hidden>
+    <span class="time" id="sprintTime" aria-hidden="true">2:00</span>
+    <span class="info" id="sprintInfo">Sprint läuft</span>
+    <button class="btn small" id="btnSprintStop" type="button">Sprint beenden</button>
+    <div class="progress" aria-hidden="true"><i id="sprintProg"></i></div>
+  </div>
+
+  <main class="card" id="panel" role="tabpanel" aria-labelledby="tab-flash">
+    <div id="stage" class="cardbody"></div>
+    <div class="ratewrap">
+    <p class="ratehint" id="rateHint" aria-hidden="true"></p>
+    <div class="rating" role="group" aria-label="Selbstbewertung" id="ratingBar">
+      <button class="rate" type="button" data-r="1" style="--c:var(--again)" aria-keyshortcuts="1"><span class="rl">Nochmal</span><span class="rp" id="rp1">–</span><kbd aria-hidden="true">1</kbd></button>
+      <button class="rate" type="button" data-r="2" style="--c:var(--hard)" aria-keyshortcuts="2"><span class="rl">Schwer</span><span class="rp" id="rp2">–</span><kbd aria-hidden="true">2</kbd></button>
+      <button class="rate" type="button" data-r="3" style="--c:var(--good)" aria-keyshortcuts="3"><span class="rl">Gut</span><span class="rp" id="rp3">–</span><kbd aria-hidden="true">3</kbd></button>
+      <button class="rate" type="button" data-r="4" style="--c:var(--easy)" aria-keyshortcuts="4"><span class="rl">Einfach</span><span class="rp" id="rp4">–</span><kbd aria-hidden="true">4</kbd></button>
+    </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    Kürzel: <kbd>Leertaste</kbd> aufdecken/abspielen · <kbd>A</kbd> vorlesen · <kbd>S</kbd> langsam · <kbd>M</kbd> Mikrofon · <kbd>1</kbd>–<kbd>4</kbd> bewerten · <kbd>Alt</kbd>+<kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> Modus.
+    Alles bleibt lokal in diesem Browser.
+  </footer>
+
+  <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<dialog id="dlgSettings" aria-labelledby="hSettings">
+  <div class="dlg">
+    <div class="dlghead"><h2 id="hSettings">Einstellungen</h2><button class="btn small" type="button" data-close>Schließen</button></div>
+    <div class="dlgbody">
+      <fieldset><legend>Akzent</legend>
+        <div class="seg">
+          <label><input type="radio" name="accent" value="en-US"> US-Englisch (en-US)</label>
+          <label><input type="radio" name="accent" value="en-GB"> Britisch (en-GB)</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Sprechtempo</legend>
+        <div class="seg">
+          <label><input type="radio" name="rate" value="0.75"> 0,75×</label>
+          <label><input type="radio" name="rate" value="1"> 1,0×</label>
+          <label><input type="radio" name="rate" value="1.2"> 1,2×</label>
+        </div>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="optAutoplay"> Automatisch vorlesen (nach Aufdecken bzw. im Hörmodus beim Kartenstart)</label>
+      <div class="row"><p class="hint grow" id="voiceStatus">Stimmen werden geladen …</p><button class="btn small" id="btnVoiceTest" type="button">Stimme testen</button></div>
+      <p class="hint" id="micStatus"></p>
+      <fieldset><legend>Datensicherung</legend>
+        <p class="hint" id="storeStatus"></p>
+        <div class="row">
+          <button class="btn" id="btnExport" type="button">Backup exportieren (JSON)</button>
+          <button class="btn" id="btnImport" type="button">Backup importieren …</button>
+          <input type="file" id="fileImport" accept="application/json,.json" hidden>
+        </div>
+        <div id="importMsg" role="status"></div>
+      </fieldset>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlgCards" aria-labelledby="hCards">
+  <div class="dlg">
+    <div class="dlghead"><h2 id="hCards">Eigene Karten</h2><button class="btn small" type="button" data-close>Schließen</button></div>
+    <div class="dlgbody" id="cardsBody">
+      <div id="cardsListView">
+        <div class="row" style="margin-bottom:10px">
+          <button class="btn primary" id="btnNewCard" type="button">Neue Karte</button>
+          <label class="sr-only" for="cardSearch">Eigene Karten durchsuchen</label>
+          <input type="search" id="cardSearch" class="grow" placeholder="Suchen (Deutsch, Englisch, Situation)" autocomplete="off" style="flex:1;min-width:180px">
+        </div>
+        <p class="hint" id="cardsCount" role="status"></p>
+        <ul class="list" id="cardsList"></ul>
+        <p class="hint">Die 30 Startkarten sind fest eingebaut und nicht änderbar.</p>
+      </div>
+      <form id="cardForm" hidden novalidate>
+        <h3 id="formTitle" style="margin:0 0 6px">Neue Karte</h3>
+        <div class="two">
+          <div class="field"><label for="fPack">Themenpaket</label><select id="fPack"></select></div>
+          <div class="field"><label for="fLevel">Niveau</label><select id="fLevel"></select></div>
+        </div>
+        <div class="field"><label for="fSit">Situation (optional, kurz)</label><input type="text" id="fSit" maxlength="120" autocomplete="off"></div>
+        <div class="field"><label for="fDe">Deutscher Satz *</label><textarea id="fDe" maxlength="300" required></textarea></div>
+        <div class="field"><label for="fEn">Englischer Zielsatz *</label><textarea id="fEn" maxlength="300" required spellcheck="false"></textarea></div>
+        <div class="field"><label for="fAlt">Gleichbedeutende Alternative (optional)</label><textarea id="fAlt" maxlength="300" spellcheck="false"></textarea></div>
+        <div class="field"><label for="fWhy">Erklärung in einem Satz (optional)</label><textarea id="fWhy" maxlength="400"></textarea></div>
+        <div class="field"><label for="fReg">Register/Variante (optional, z. B. „locker“, „UK“)</label><input type="text" id="fReg" maxlength="40" autocomplete="off"></div>
+        <fieldset id="fProgress" hidden><legend>Lernstand dieser Karte</legend>
+          <div class="seg">
+            <label><input type="radio" name="keepProgress" value="keep" checked> Lernstand behalten</label>
+            <label><input type="radio" name="keepProgress" value="reset"> Lernstand zurücksetzen</label>
+          </div>
+        </fieldset>
+        <ul class="errors" id="formErrors" role="alert"></ul>
+        <div class="row" style="margin-top:8px">
+          <button class="btn primary" type="submit">Speichern</button>
+          <button class="btn" type="button" id="btnFormCancel">Abbrechen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlgAsk" aria-labelledby="hAsk" aria-describedby="askText">
+  <div class="dlg">
+    <div class="dlghead"><h2 id="hAsk">Bestätigen</h2></div>
+    <div class="dlgbody" id="askText"></div>
+    <div class="dlgfoot" id="askButtons"></div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   DATEN – Startbestand (unveränderlich), Pakete, Niveaus
+   ===================================================================== */
+const PACKS = [
+  ['alltag', 'Alltag'],
+  ['job', 'Job/Business'],
+  ['unterwegs', 'Unterwegs/Reisen/Smalltalk'],
+  ['humor', 'Direkte Sprüche/Humor']
+];
+const PACK_IDS = PACKS.map(p => p[0]);
+const packName = id => (PACKS.find(p => p[0] === id) || [id, id])[1];
+const LEVELS = ['A2', 'B1', 'B2', 'C1'];
+
+const STARTER = Object.freeze([
+  {id:"a01",pack:"alltag",level:"A2",sit:"Freunde planen spontan einen Abend in der Bar.",de:"Ich bin dabei!",en:"I'm in!",alt:"Count me in!",why:"„I'm in“ ist die kürzeste natürliche Zusage zu einem Plan – „I am there“ würde hier niemand sagen.",reg:"locker"},
+  {id:"a02",pack:"alltag",level:"A2",sit:"Jemand fragt, ob du lieber Pizza oder Pasta möchtest.",de:"Mir ist beides recht.",en:"Either is fine with me.",alt:"I'm happy with either.",why:"„Either“ meint eine von zwei Optionen und steht deshalb mit „is“ im Singular."},
+  {id:"a03",pack:"alltag",level:"B1",sit:"Ein Freund bietet dir sein altes Auto zum Kauf an.",de:"Ich schlaf mal eine Nacht drüber.",en:"Let me sleep on it.",alt:"I'd like to sleep on it.",why:"„Sleep on it“ ist die feste Wendung für eine Entscheidung, die man bis morgen vertagt – genau wie im Deutschen."},
+  {id:"a04",pack:"alltag",level:"A2",sit:"In einer lauten Küche hast du jemanden nicht verstanden.",de:"Sorry, kannst du das nochmal sagen?",en:"Sorry, could you say that again?",alt:"Sorry, what was that?",why:"„Say that again“ ist das übliche Nachfragen, während „Can you repeat?“ ohne Objekt im Englischen abgehackt klingt."},
+  {id:"a05",pack:"alltag",level:"B1",sit:"Jemand entschuldigt sich, weil er dir aus Versehen den Platz weggenommen hat.",de:"Kein Ding, mach dir keinen Kopf.",en:"No worries, don't sweat it.",alt:"No problem, don't worry about it.",why:"„Don't sweat it“ ist lockeres Englisch für „mach dir keinen Stress“ und wirkt freundlicher als ein knappes „It's okay“.",reg:"locker, eher US"},
+  {id:"a06",pack:"alltag",level:"B1",sit:"Du bist auf dem Weg ins Café und schreibst deiner Verabredung.",de:"Bin in fünf Minuten da.",en:"I'll be there in five.",alt:"I'll be there in five minutes.",why:"Für spontane Zusagen nutzt man „I'll“, und im Gespräch fällt „minutes“ nach „in five“ oft einfach weg."},
+  {id:"a07",pack:"alltag",level:"B2",sit:"Deine Mitbewohnerin fragt, ob du die Pakete abgeholt hast – hast du nicht.",de:"Sorry, das ist mir total entfallen.",en:"Sorry, it completely slipped my mind.",alt:"Sorry, I totally forgot.",why:"„Something slipped my mind“ betont, dass du es ohne Absicht vergessen hast, und klingt dadurch weicher als „I forgot“."},
+  {id:"a08",pack:"alltag",level:"A2",sit:"Im Laden fragt dich ein Verkäufer, ob er helfen kann.",de:"Danke, ich schau nur.",en:"I'm just looking, thanks.",alt:"Just browsing, thanks.",why:"Für das, was du gerade tust, braucht es die Verlaufsform „I'm looking“ – „I only look“ wäre falsch."},
+  {id:"a09",pack:"alltag",level:"B2",sit:"Ein Freund erzählt, er habe im Lotto gewonnen.",de:"Du willst mich doch auf den Arm nehmen.",en:"You're pulling my leg.",alt:"You've got to be kidding me.",why:"„Pull someone's leg“ ist das englische Gegenstück zu „jemanden auf den Arm nehmen“, denn das deutsche Bild versteht auf Englisch niemand."},
+  {id:"a10",pack:"alltag",level:"C1",sit:"Ein kleiner Streit über den Abwasch droht zu eskalieren.",de:"Lass uns das nicht unnötig aufbauschen.",en:"Let's not blow this out of proportion.",alt:"Let's not make a big deal out of this.",why:"„Blow something out of proportion“ heißt, etwas größer zu machen, als es ist, und verneint wird mit „Let's not“, nicht mit „Let's don't“."},
+
+  {id:"j01",pack:"job",level:"B1",sit:"Im Call fragt dich jemand nach Zahlen, die du nicht parat hast.",de:"Ich melde mich dazu noch bei dir.",en:"I'll get back to you on that.",alt:"Let me get back to you on that.",why:"„Get back to someone“ heißt, sich später mit einer Antwort zu melden, und „on that“ bezieht sich auf genau diese Frage."},
+  {id:"j02",pack:"job",level:"B2",sit:"Zwei Kollegen verlieren sich im Meeting in einem Detail.",de:"Lass uns das nach dem Meeting separat klären.",en:"Let's take this offline.",alt:"Let's discuss this after the meeting.",why:"„Take it offline“ ist Büro-Jargon für „separat besprechen“ und hat nichts mit dem Internet zu tun.",reg:"Büro-Jargon"},
+  {id:"j03",pack:"job",level:"A2",sit:"Du schickst einem Kunden das gewünschte Angebot per E-Mail.",de:"Ich habe dir die Datei angehängt.",en:"I've attached the file.",alt:"Please find the file attached.",why:"Das Present Perfect „I've attached“ passt, weil das Ergebnis jetzt zählt, während „Please find … attached“ die förmlichere E-Mail-Variante ist.",reg:"Alternative förmlich"},
+  {id:"j04",pack:"job",level:"B1",sit:"Die Teamleitung fragt nach dem Stand des Projekts.",de:"Wir hängen etwas hinter dem Zeitplan.",en:"We're a bit behind schedule.",alt:"We're running a little behind.",why:"„Behind schedule“ steht ohne Artikel – „behind the schedule“ wäre ein typischer Germanismus."},
+  {id:"j05",pack:"job",level:"B2",sit:"Vor dem Projektstart willst du sichergehen, dass alle dasselbe verstanden haben.",de:"Lass uns sicherstellen, dass wir alle auf demselben Stand sind.",en:"Let's make sure we're all on the same page.",alt:"Let's make sure we're all aligned.",why:"„Be on the same page“ heißt, denselben Wissensstand zu haben, während „the same state“ eine wörtliche Fehlübersetzung von „Stand“ wäre."},
+  {id:"j06",pack:"job",level:"A2",sit:"An deinem ersten Arbeitstag klemmt der Drucker.",de:"Kannst du mir kurz helfen?",en:"Could you give me a hand?",alt:"Could you help me out for a sec?",why:"„Give someone a hand“ ist die übliche lockere Bitte um Hilfe, und „could“ macht sie höflicher als „can“."},
+  {id:"j07",pack:"job",level:"B2",sit:"Deine Chefin fragt, ob du noch ein weiteres Projekt übernehmen kannst.",de:"Ich hab gerade ziemlich viel um die Ohren.",en:"I've got a lot on my plate right now.",alt:"I'm swamped at the moment.",why:"„A lot on my plate“ ist das englische Bild für viele Aufgaben – wie „um die Ohren“ im Deutschen."},
+  {id:"j08",pack:"job",level:"C1",sit:"Im Meeting willst du einen Plan hinterfragen, ohne als Blockierer zu wirken.",de:"Lass mich kurz den Advocatus Diaboli spielen.",en:"Let me play devil's advocate for a second.",alt:"Just to play devil's advocate for a moment.",why:"„Play devil's advocate“ signalisiert, dass du bewusst eine Gegenposition testest, ohne sie selbst zu vertreten."},
+  {id:"j09",pack:"job",level:"B1",sit:"Ein Termin kollidiert mit einem wichtigeren Kundentermin.",de:"Können wir das Meeting auf Donnerstag verschieben?",en:"Can we push the meeting to Thursday?",alt:"Could we move the meeting to Thursday?",why:"„Push“ oder „move“ ist im Arbeitsalltag üblicher als das steife „postpone“, und der neue Tag folgt mit „to“."},
+  {id:"j10",pack:"job",level:"C1",sit:"Nach langer Diskussion fasst du die Kosten-Nutzen-Rechnung zusammen.",de:"Unterm Strich lohnt es sich nicht.",en:"The bottom line is, it's not worth it.",alt:"At the end of the day, it's not worth it.",why:"„The bottom line is“ leitet das entscheidende Fazit ein, und „worth it“ braucht am Ende das „it“."},
+
+  {id:"u01",pack:"unterwegs",level:"A2",sit:"Im Coffeeshop bist du an der Reihe.",de:"Ich hätte gern einen Kaffee zum Mitnehmen.",en:"Can I get a coffee to go?",alt:"Could I get a takeaway coffee, please?",why:"„To go“ ist amerikanisch, „takeaway“ britisch, und „Can I get …?“ ist beim Bestellen völlig normal und nicht unhöflich.",reg:"Ziel US · Alternative UK"},
+  {id:"u02",pack:"unterwegs",level:"A2",sit:"Im Restaurant seid ihr fertig und wollt zahlen.",de:"Können wir bitte zahlen?",en:"Could we get the check, please?",alt:"Could we have the bill, please?",why:"Man bittet um die Rechnung statt „to pay“ zu sagen: „check“ in den USA, „bill“ in Großbritannien.",reg:"Ziel US · Alternative UK"},
+  {id:"u03",pack:"unterwegs",level:"A2",sit:"Du suchst in einer fremden Stadt den Bahnhof.",de:"Entschuldigung, wie komme ich zum Bahnhof?",en:"Excuse me, how do I get to the train station?",alt:"Excuse me, which way is the train station?",why:"„Excuse me“ eröffnet höflich eine Bitte, „Sorry“ klänge eher nach Entschuldigung, und „How do I get to …?“ ist die Standardfrage nach dem Weg."},
+  {id:"u04",pack:"unterwegs",level:"B1",sit:"Auf einer Party fragt dich jemand, woher du kommst.",de:"Ich komme ursprünglich aus der Nähe von Köln.",en:"I'm originally from near Cologne.",alt:"I'm originally from just outside Cologne.",why:"Viele deutsche Städte haben englische Namen (Cologne, Munich), und „originally“ steht direkt vor „from“."},
+  {id:"u05",pack:"unterwegs",level:"B1",sit:"Ein nettes Gespräch auf einer Konferenz geht zu Ende.",de:"Schön, dich kennengelernt zu haben!",en:"It was nice meeting you!",alt:"Great meeting you!",why:"Beim Abschied sagt man „nice meeting you“, beim ersten Hallo dagegen „nice to meet you“."},
+  {id:"u06",pack:"unterwegs",level:"B1",sit:"Du rufst im Hotel an der Rezeption an.",de:"Die Klimaanlage in meinem Zimmer funktioniert nicht.",en:"The AC in my room isn't working.",alt:"The air conditioning in my room isn't working.",why:"Die Verlaufsform „isn't working“ beschreibt ein aktuelles Problem, und „AC“ ist die übliche Kurzform für Klimaanlage."},
+  {id:"u07",pack:"unterwegs",level:"B1",sit:"Du kommst außer Atem am Bahnsteig an, der Zug fährt gerade ab.",de:"Ich hab den Zug ganz knapp verpasst.",en:"I just missed the train.",alt:"I only just missed the train.",why:"„Just missed“ heißt hier „knapp verpasst“, und erst der Kontext unterscheidet es von „gerade eben verpasst“.",reg:"Alternative eher UK"},
+  {id:"u08",pack:"unterwegs",level:"B2",sit:"Smalltalk an der Bushaltestelle an einem kalten Morgen.",de:"Ganz schön frisch heute, oder?",en:"Bit chilly today, isn't it?",alt:"Pretty chilly today, huh?",why:"Das Anhängsel „isn't it?“ lädt zum Smalltalk ein, und das „It's a“ am Satzanfang lässt man im lockeren Gespräch weg.",reg:"Ziel UK · Alternative US"},
+  {id:"u09",pack:"unterwegs",level:"C1",sit:"Deine Gastgeber wollen dich nachts noch vom Flughafen abholen.",de:"Ich will euch keine Umstände machen.",en:"I don't want to put you out.",alt:"I don't want to be any trouble.",why:"„Put someone out“ heißt, jemandem Umstände zu machen, und hat nichts mit „rausschmeißen“ zu tun."},
+  {id:"u10",pack:"unterwegs",level:"B1",sit:"Am Flughafen stehst du in einer langen Schlange.",de:"Ist das hier die Schlange für die Sicherheitskontrolle?",en:"Is this the line for security?",alt:"Is this the queue for security?",why:"„Line“ (US) und „queue“ (UK) bedeuten Schlange, und am Flughafen meint „security“ allein schon die Kontrolle.",reg:"Ziel US · Alternative UK"}
+]);
+const BUILTIN_IDS = new Set(STARTER.map(c => c.id));
+
+/* =====================================================================
+   STATE / STORAGE – versioniertes localStorage-Schema, Validierung,
+   Import/Export, RAM-Fallback
+   ===================================================================== */
+const APP_ID = 'satzwerk';
+const SCHEMA_VERSION = 1;
+const STORE_KEY = 'satzwerk:data';
+const RATES = [0.75, 1, 1.2];
+const MODES = ['flash', 'type', 'listen'];
+const LIMITS = { custom: 1000, text: 300, sit: 120, why: 400, reg: 40, days: 40000, importBytes: 5 * 1024 * 1024 };
+
+const defaultSettings = () => ({ accent: 'en-US', rate: 1, autoplay: false, micNoticeSeen: false, mode: 'flash', packs: [], levels: [] });
+const freshDb = () => ({ app: APP_ID, schemaVersion: SCHEMA_VERSION, settings: defaultSettings(), progress: {}, stats: { days: {} }, custom: [] });
+
+let db = freshDb();
+// status: ok | blocked (kein Zugriff) | full (Schreiben fehlgeschlagen) | corrupt (Altstand defekt, wird nicht überschrieben)
+const storage = { status: 'ok', detail: '', raw: null, ls: null };
+
+const isObj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+const isInt = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
+const hasCtl = s => /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(s);
+
+function validateDb(o) {
+  const E = [];
+  const err = m => { if (E.length < 15) E.push(m); };
+  if (!isObj(o)) return { ok: false, errors: ['Kein JSON-Objekt auf oberster Ebene.'] };
+  if (o.app !== APP_ID) err('Feld „app“ fehlt oder ist nicht "' + APP_ID + '".');
+  if (o.schemaVersion !== SCHEMA_VERSION) err('schemaVersion ' + JSON.stringify(o.schemaVersion) + ' wird nicht unterstützt (erwartet ' + SCHEMA_VERSION + ').');
+  if (E.length) return { ok: false, errors: E };
+
+  const out = freshDb();
+  // Einstellungen
+  const s = o.settings;
+  if (!isObj(s)) err('„settings“ fehlt oder ist kein Objekt.');
+  else {
+    if (s.accent === 'en-US' || s.accent === 'en-GB') out.settings.accent = s.accent; else err('settings.accent ungültig.');
+    if (RATES.includes(s.rate)) out.settings.rate = s.rate; else err('settings.rate ungültig.');
+    if (typeof s.autoplay === 'boolean') out.settings.autoplay = s.autoplay; else err('settings.autoplay muss true/false sein.');
+    if (typeof s.micNoticeSeen === 'boolean') out.settings.micNoticeSeen = s.micNoticeSeen; else err('settings.micNoticeSeen muss true/false sein.');
+    if (MODES.includes(s.mode)) out.settings.mode = s.mode; else err('settings.mode ungültig.');
+    if (Array.isArray(s.packs) && s.packs.length <= PACK_IDS.length && s.packs.every(p => PACK_IDS.includes(p))) out.settings.packs = [...new Set(s.packs)];
+    else err('settings.packs ungültig.');
+    if (Array.isArray(s.levels) && s.levels.length <= LEVELS.length && s.levels.every(l => LEVELS.includes(l))) out.settings.levels = [...new Set(s.levels)];
+    else err('settings.levels ungültig.');
+  }
+  // Eigene Karten
+  const ids = new Set(BUILTIN_IDS);
+  if (!Array.isArray(o.custom)) err('„custom“ muss eine Liste sein.');
+  else if (o.custom.length > LIMITS.custom) err('Zu viele eigene Karten (max. ' + LIMITS.custom + ').');
+  else o.custom.forEach((c, i) => {
+    const where = 'custom[' + i + ']';
+    if (!isObj(c)) { err(where + ' ist kein Objekt.'); return; }
+    if (typeof c.id !== 'string' || !/^c_[a-z0-9]{4,40}$/.test(c.id)) { err(where + '.id ungültig.'); return; }
+    if (ids.has(c.id)) { err(where + '.id „' + c.id + '“ ist doppelt.'); return; }
+    const card = sanitizeCardFields(c, m => err(where + ': ' + m));
+    if (!card) return;
+    card.id = c.id;
+    ids.add(c.id);
+    out.custom.push(card);
+  });
+  // Lernstand
+  if (!isObj(o.progress)) err('„progress“ fehlt oder ist kein Objekt.');
+  else for (const k of Object.keys(o.progress)) {
+    if (!ids.has(k)) { err('progress verweist auf unbekannte Karte „' + String(k).slice(0, 40) + '“.'); continue; }
+    const p = o.progress[k];
+    if (!isObj(p)) { err('progress.' + k + ' ist kein Objekt.'); continue; }
+    const ok = isInt(p.r, 0, 100000) && isInt(p.i, 0, 36500) && typeof p.ef === 'number' && Number.isFinite(p.ef) && p.ef >= 1.3 && p.ef <= 10 &&
+      typeof p.due === 'number' && Number.isFinite(p.due) && p.due >= 0 && isInt(p.lapses, 0, 1e6) && isInt(p.reviews, 1, 1e6) &&
+      (p.last === undefined || (typeof p.last === 'number' && Number.isFinite(p.last) && p.last >= 0));
+    if (!ok) { err('progress.' + k + ' hat ungültige Werte.'); continue; }
+    out.progress[k] = { r: p.r, i: p.i, ef: p.ef, due: p.due, lapses: p.lapses, reviews: p.reviews, last: p.last === undefined ? p.due : p.last };
+  }
+  // Statistik
+  if (!isObj(o.stats) || !isObj(o.stats.days)) err('„stats.days“ fehlt oder ist kein Objekt.');
+  else {
+    const keys = Object.keys(o.stats.days);
+    if (keys.length > LIMITS.days) err('Zu viele Statistik-Tage.');
+    else for (const k of keys) {
+      const v = o.stats.days[k];
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !Array.isArray(v) || v.length !== 2 || !isInt(v[0], 0, 1e6) || !isInt(v[1], 0, v[0])) { err('stats.days „' + String(k).slice(0, 20) + '“ ungültig.'); continue; }
+      out.stats.days[k] = [v[0], v[1]];
+    }
+  }
+  return E.length ? { ok: false, errors: E } : { ok: true, data: out };
+}
+
+// Prüft und normalisiert die Textfelder einer Karte; gibt null bei Fehler zurück.
+function sanitizeCardFields(c, err) {
+  const txt = (v, max, req, name) => {
+    if (v === undefined || v === null || v === '') { if (req) { err(name + ' fehlt.'); return null; } return ''; }
+    if (typeof v !== 'string') { err(name + ' ist kein Text.'); return null; }
+    const t = v.replace(/\s+/g, ' ').trim();
+    if (req && !t) { err(name + ' ist leer.'); return null; }
+    if (t.length > max) { err(name + ' ist zu lang (max. ' + max + ' Zeichen).'); return null; }
+    if (hasCtl(t)) { err(name + ' enthält Steuerzeichen.'); return null; }
+    return t;
+  };
+  if (!PACK_IDS.includes(c.pack)) { err('Themenpaket ungültig.'); return null; }
+  if (!LEVELS.includes(c.level)) { err('Niveau ungültig.'); return null; }
+  const de = txt(c.de, LIMITS.text, true, 'Deutscher Satz');
+  const en = txt(c.en, LIMITS.text, true, 'Englischer Satz');
+  const alt = txt(c.alt, LIMITS.text, false, 'Alternative');
+  const sit = txt(c.sit, LIMITS.sit, false, 'Situation');
+  const why = txt(c.why, LIMITS.why, false, 'Erklärung');
+  const reg = txt(c.reg, LIMITS.reg, false, 'Register');
+  if ([de, en, alt, sit, why, reg].includes(null)) return null;
+  if (!tokens(en).length) { err('Englischer Satz enthält keine Wörter.'); return null; }
+  return { pack: c.pack, level: c.level, de, en, alt, sit, why, reg };
+}
+
+function openStorage() {
+  try {
+    const ls = window.localStorage;
+    const k = '__satzwerk_probe';
+    ls.setItem(k, '1'); ls.removeItem(k);
+    storage.ls = ls;
+  } catch (e) {
+    storage.ls = null;
+    storage.status = 'blocked';
+    storage.detail = (e && e.name) || 'Fehler';
+  }
+}
+
+function loadDb() {
+  openStorage();
+  if (!storage.ls) return;
+  let raw;
+  try { raw = storage.ls.getItem(STORE_KEY); } catch (e) { storage.status = 'blocked'; storage.detail = e.name; return; }
+  if (raw === null) return; // erster Start
+  let parsed;
+  try { parsed = JSON.parse(raw); } catch (e) {
+    storage.status = 'corrupt'; storage.raw = raw; storage.detail = 'Kein gültiges JSON.'; return;
+  }
+  const v = validateDb(parsed);
+  if (!v.ok) { storage.status = 'corrupt'; storage.raw = raw; storage.detail = v.errors.slice(0, 3).join(' '); return; }
+  db = v.data;
+}
+
+function saveDb() {
+  if (!storage.ls || storage.status === 'corrupt' || storage.status === 'blocked') { renderBanner(); return false; }
+  try {
+    storage.ls.setItem(STORE_KEY, JSON.stringify(db));
+    if (storage.status !== 'ok') { storage.status = 'ok'; storage.detail = ''; renderBanner(); }
+    return true;
+  } catch (e) {
+    storage.status = 'full';
+    storage.detail = (e && e.name) || 'Fehler';
+    renderBanner();
+    return false;
+  }
+}
+
+const exportPayload = () => JSON.stringify({ ...db, exportedAt: new Date().toISOString() }, null, 2);
+function download(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+const exportBackup = () => { download('satzwerk-backup-' + dayKey(Date.now()) + '.json', exportPayload()); announce('Backup wurde als JSON-Datei heruntergeladen.'); };
+
+/* =====================================================================
+   SCHEDULER – Vier-Tasten-Variante von SM-2 + Session-Warteschlange
+   1 Nochmal→q=2 · 2 Schwer→q=3 · 3 Gut→q=4 · 4 Einfach→q=5
+   q≥3: repetition+1; Intervall 1, 6, dann ceil(vorheriges Intervall × bisheriger EF);
+        danach EF = max(1.3, EF + 0.1 − (5−q)·(0.08 + (5−q)·0.02)).
+   q<3: repetition = 0, interval = 0, EF unverändert, sofort fällig.
+   App-Regel (kein klassisches SM-2): „Nochmal“-Karten kommen ans Ende der laufenden Session.
+   ===================================================================== */
+const RATINGS = [
+  { n: 1, q: 2, label: 'Nochmal' },
+  { n: 2, q: 3, label: 'Schwer' },
+  { n: 3, q: 4, label: 'Gut' },
+  { n: 4, q: 5, label: 'Einfach' }
+];
+const pad = n => String(n).padStart(2, '0');
+const startOfDay = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const addDays = (t, n) => { const d = new Date(startOfDay(t)); d.setDate(d.getDate() + n); return d.getTime(); };
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const round6 = x => Math.round(x * 1e6) / 1e6;
+
+function sm2(prev, rating, now) {
+  const s = prev ? { ...prev } : { r: 0, i: 0, ef: 2.5, due: now, lapses: 0, reviews: 0, last: now };
+  const q = rating + 1;
+  s.reviews += 1;
+  s.last = now;
+  if (q < 3) {
+    s.r = 0; s.i = 0; s.lapses += 1; s.due = now;
+    return s;
+  }
+  const efOld = s.ef;
+  s.r += 1;
+  if (s.r === 1) s.i = 1;
+  else if (s.r === 2) s.i = 6;
+  else s.i = Math.max(1, Math.ceil(round6(s.i * efOld)));
+  s.ef = Math.max(1.3, round6(efOld + 0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+  s.due = addDays(now, s.i);
+  return s;
+}
+
+function intervalLabel(days) {
+  if (days <= 0) return 'Diese Runde';
+  if (days === 1) return '1 Tag';
+  if (days < 60) return days + ' Tage';
+  if (days < 365) return '≈ ' + Math.round(days / 30) + ' Monate';
+  return '≈ ' + (days / 365).toFixed(1).replace('.', ',') + ' Jahre';
+}
+const previewFor = (card, n) => intervalLabel(sm2(db.progress[card.id], n, Date.now()).i);
+
+let cardIndex = new Map();
+function rebuildIndex() {
+  cardIndex = new Map();
+  STARTER.forEach(c => cardIndex.set(c.id, c));
+  db.custom.forEach(c => cardIndex.set(c.id, c));
+}
+const allCards = () => [...STARTER, ...db.custom];
+function filteredCards() {
+  const { packs, levels } = db.settings;
+  return allCards().filter(c => (!packs.length || packs.includes(c.pack)) && (!levels.length || levels.includes(c.level)));
+}
+function buildQueue(kind) {
+  const now = Date.now();
+  const cards = filteredCards();
+  const due = cards.filter(c => db.progress[c.id] && db.progress[c.id].due <= now)
+    .sort((a, b) => db.progress[a.id].due - db.progress[b.id].due);
+  if (kind === 'sprint') return due.map(c => c.id);
+  const fresh = cards.filter(c => !db.progress[c.id]);
+  return [...due, ...fresh].map(c => c.id);
+}
+
+let session = { kind: 'normal', queue: [], done: 0, ok: 0, retryId: null, endAt: 0, timer: 0, reason: '' };
+const current = () => (session.queue.length ? cardIndex.get(session.queue[0]) : null);
+
+function computeStats() {
+  const now = Date.now();
+  const endToday = addDays(now, 1);
+  let learned = 0, due = 0;
+  for (const c of allCards()) {
+    const p = db.progress[c.id];
+    if (!p) continue;
+    if (p.r >= 1) learned++;
+    if (p.due < endToday) due++;
+  }
+  const fresh = allCards().filter(c => !db.progress[c.id]).length;
+  let total = 0, ok = 0;
+  for (const v of Object.values(db.stats.days)) { total += v[0]; ok += v[1]; }
+  const days = db.stats.days;
+  let d = new Date(startOfDay(now));
+  if (!days[dayKey(d.getTime())]) d.setDate(d.getDate() - 1);
+  let streak = 0;
+  while (days[dayKey(d.getTime())] && days[dayKey(d.getTime())][0] > 0) { streak++; d.setDate(d.getDate() - 1); }
+  return { learned, due, fresh, streak, rate: total ? Math.round(ok / total * 100) + ' %' : '–', total };
+}
+
+/* =====================================================================
+   SPEECH – Sprachausgabe (speechSynthesis) und optionale Worterkennung
+   ===================================================================== */
+const Speech = {
+  supported: 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function',
+  voices: [],
+  settled: false,
+  token: 0,
+  speaking: false,
+  lastKind: '',
+  init() {
+    if (!this.supported) { this.settled = true; return; }
+    const load = () => {
+      try { this.voices = window.speechSynthesis.getVoices() || []; } catch (e) { this.voices = []; }
+      if (this.voices.length) this.settled = true;
+      onVoicesChanged();
+    };
+    load();
+    if (typeof speechSynthesis.addEventListener === 'function') speechSynthesis.addEventListener('voiceschanged', load);
+    else speechSynthesis.onvoiceschanged = load;
+    setTimeout(() => { this.settled = true; onVoicesChanged(); }, 1500);
+  },
+  norm: l => String(l || '').replace('_', '-').toLowerCase(),
+  pick(accent) {
+    const want = this.norm(accent);
+    const en = this.voices.filter(v => this.norm(v.lang).startsWith('en'));
+    if (!en.length) return null;
+    const exact = en.filter(v => this.norm(v.lang) === want);
+    const rank = v => (v.localService ? 2 : 0) + (v.default ? 1 : 0);
+    const pool = exact.length ? exact : en;
+    const voice = [...pool].sort((a, b) => rank(b) - rank(a))[0];
+    return { voice, exact: exact.length > 0 };
+  },
+  hasEnglish() { return this.pick(db.settings.accent) !== null; },
+  usable() { return this.supported && (!this.settled || this.hasEnglish()); },
+  speak(text, rate) {
+    if (!this.supported || !text) return false;
+    this.stop();
+    const my = ++this.token;
+    const u = new SpeechSynthesisUtterance(text);
+    const p = this.pick(db.settings.accent);
+    u.lang = p ? p.voice.lang : db.settings.accent;
+    if (p) u.voice = p.voice;
+    u.rate = rate;
+    u.onstart = () => { if (my === this.token) setPlaying(true); };
+    u.onend = u.onerror = () => { if (my === this.token) { this.speaking = false; setPlaying(false); } };
+    this.speaking = true;
+    // Kleiner Versatz: Chrome verschluckt sonst gelegentlich speak() direkt nach cancel().
+    setTimeout(() => { if (my === this.token) { try { speechSynthesis.speak(u); } catch (e) { setPlaying(false); } } }, 30);
+    return true;
+  },
+  stop() {
+    this.token++;
+    this.speaking = false;
+    if (this.supported) { try { speechSynthesis.cancel(); } catch (e) { /* ignorieren */ } }
+    setPlaying(false);
+  }
+};
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const Mic = {
+  supported: !!SR,
+  rec: null,
+  token: 0,
+  start(lang, onEvent) {
+    if (!SR) { onEvent({ type: 'error', msg: 'Dieser Browser bietet keine Spracherkennung an. Du kannst ganz normal ohne Mikrofon weiterlernen.' }); return; }
+    this.abort();
+    const my = ++this.token;
+    let rec;
+    try { rec = new SR(); } catch (e) { onEvent({ type: 'error', msg: 'Spracherkennung konnte nicht gestartet werden.' }); return; }
+    this.rec = rec;
+    rec.lang = lang; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 1;
+    let got = false, failed = false;
+    rec.onresult = ev => {
+      if (my !== this.token) return;
+      const r = ev.results && ev.results[0] && ev.results[0][0];
+      if (r && r.transcript) { got = true; onEvent({ type: 'result', text: String(r.transcript).slice(0, 400) }); }
+    };
+    rec.onerror = ev => {
+      if (my !== this.token) return;
+      failed = true;
+      const map = {
+        'not-allowed': 'Mikrofonzugriff verweigert. Erlaube ihn in den Browser-Einstellungen – oder lerne einfach ohne Mikrofon weiter.',
+        'service-not-allowed': 'Die Spracherkennung ist in diesem Browser bzw. für lokale Dateien gesperrt. Lerne ohne Mikrofon weiter.',
+        'no-speech': 'Es wurde nichts gehört. Versuch es nochmal etwas näher am Mikrofon.',
+        'audio-capture': 'Kein Mikrofon gefunden.',
+        'network': 'Die Spracherkennung braucht hier eine Online-Verbindung und hat keine bekommen.',
+        'aborted': ''
+      };
+      const msg = ev.error in map ? map[ev.error] : 'Spracherkennung fehlgeschlagen (' + String(ev.error).slice(0, 30) + ').';
+      onEvent({ type: 'error', msg });
+    };
+    rec.onend = () => {
+      if (my !== this.token) return;
+      this.rec = null;
+      onEvent({ type: 'end', silent: !got && !failed });
+    };
+    try { rec.start(); onEvent({ type: 'start' }); }
+    catch (e) { this.rec = null; onEvent({ type: 'error', msg: 'Spracherkennung konnte nicht gestartet werden.' }); }
+  },
+  stop() { if (this.rec) { try { this.rec.stop(); } catch (e) { this.abort(); } } },
+  abort() { this.token++; if (this.rec) { try { this.rec.abort(); } catch (e) { /* ignorieren */ } } this.rec = null; }
+};
+
+/* =====================================================================
+   WORTVERGLEICH – Normalisierung, Kontraktionen, Wort-Ausrichtung per
+   Edit-Distanz, Tippfehler-Erkennung
+   ===================================================================== */
+// Nur eindeutige Kontraktionen. Mehrdeutige (it's, he's, I'd, what's …) bleiben unverändert.
+const CONTRACTIONS = {
+  "i'm": 'i am', "you're": 'you are', "we're": 'we are', "they're": 'they are',
+  "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "weren't": 'were not',
+  "don't": 'do not', "doesn't": 'does not', "didn't": 'did not',
+  "can't": 'can not', 'cannot': 'can not', "won't": 'will not', "wouldn't": 'would not',
+  "couldn't": 'could not', "shouldn't": 'should not', "mustn't": 'must not', "needn't": 'need not',
+  "haven't": 'have not', "hasn't": 'has not', "hadn't": 'had not',
+  "i'll": 'i will', "you'll": 'you will', "he'll": 'he will', "she'll": 'she will', "it'll": 'it will', "we'll": 'we will', "they'll": 'they will',
+  "i've": 'i have', "you've": 'you have', "we've": 'we have', "they've": 'they have',
+  // Häufig ohne Apostroph getippt – nur Formen, die kein eigenes englisches Wort sind:
+  'im': 'i am', 'youre': 'you are', 'theyre': 'they are', 'isnt': 'is not', 'arent': 'are not', 'wasnt': 'was not', 'werent': 'were not',
+  'dont': 'do not', 'doesnt': 'does not', 'didnt': 'did not', 'couldnt': 'could not', 'wouldnt': 'would not', 'shouldnt': 'should not',
+  'havent': 'have not', 'hasnt': 'has not', 'hadnt': 'had not', 'mustnt': 'must not', 'ive': 'i have', 'youve': 'you have', 'theyve': 'they have'
+};
+// Wörter, deren Veränderung die Bedeutung kippt: nie als Tippfehler werten.
+const CRITICAL = new Set(['not', 'no', 'never', 'nor', 'none', 'nothing', 'nobody', 'without', 'all', 'any', 'some', 'can', 'will', 'would', 'could', 'should', 'must', 'more', 'less', 'before', 'after']);
+
+function tokens(str) {
+  const s = String(str || '').normalize('NFKC').toLowerCase()
+    .replace(/[\u2018\u2019\u201B\u02BC\u00B4`\u2032]/g, "'")
+    .replace(/[\u2010-\u2015\-\/]/g, ' ')
+    .replace(/[^\p{L}\p{N}'\s]/gu, ' ');
+  const out = [];
+  for (let t of s.split(/\s+/)) {
+    t = t.replace(/^'+|'+$/g, '');
+    if (!t) continue;
+    const ex = CONTRACTIONS[t];
+    if (ex) out.push(...ex.split(' ')); else out.push(t);
+  }
+  return out;
+}
+
+function charDist(a, b) {
+  const m = a.length, n = b.length;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+function isTypo(a, b) {
+  if (a === b || CRITICAL.has(a) || CRITICAL.has(b)) return false;
+  if (/\d/.test(a) || /\d/.test(b)) return false;
+  const lo = Math.min(a.length, b.length), hi = Math.max(a.length, b.length);
+  if (lo < 3) return false;
+  const d = charDist(a, b);
+  return hi >= 8 ? d <= 2 : d <= 1;
+}
+
+// Richtet Eingabe (got) an Ziel (want) aus. Ops: eq | typo | sub | miss | extra.
+function alignWords(got, want) {
+  const n = got.length, m = want.length;
+  const cost = (i, j) => got[i] === want[j] ? 0 : (isTypo(got[i], want[j]) ? 0.5 : 1);
+  const D = Array.from({ length: n + 1 }, () => new Float64Array(m + 1));
+  for (let i = 0; i <= n; i++) D[i][0] = i;
+  for (let j = 0; j <= m; j++) D[0][j] = j;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
+    D[i][j] = Math.min(D[i - 1][j - 1] + cost(i - 1, j - 1), D[i - 1][j] + 1, D[i][j - 1] + 1);
+  const ops = [];
+  let i = n, j = m;
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && near(D[i][j], D[i - 1][j - 1] + cost(i - 1, j - 1))) {
+      const c = cost(i - 1, j - 1);
+      ops.push(c === 0 ? { t: 'eq', w: want[j - 1] } : c === 0.5 ? { t: 'typo', got: got[i - 1], w: want[j - 1] } : { t: 'sub', got: got[i - 1], w: want[j - 1] });
+      i--; j--;
+    } else if (j > 0 && (i === 0 || near(D[i][j], D[i][j - 1] + 1))) {
+      ops.push({ t: 'miss', w: want[j - 1] }); j--;
+    } else {
+      ops.push({ t: 'extra', got: got[i - 1] }); i--;
+    }
+  }
+  ops.reverse();
+  return { ops, cost: D[n][m] };
+}
+
+function compareAnswer(input, card) {
+  const got = tokens(input);
+  if (!got.length) return { status: 'empty', ops: [], target: 'en' };
+  const targets = [['en', card.en]];
+  if (card.alt) targets.push(['alt', card.alt]);
+  let best = null;
+  for (const [key, text] of targets) {
+    const r = alignWords(got, tokens(text));
+    if (!best || r.cost < best.cost) best = { ...r, target: key };
+  }
+  const kinds = new Set(best.ops.map(o => o.t));
+  best.status = [...kinds].every(k => k === 'eq') ? 'exact' : [...kinds].every(k => k === 'eq' || k === 'typo') ? 'typo' : 'diff';
+  return best;
+}
+
+/* =====================================================================
+   UI – Rendering, Interaktion, Dialoge, Tastatursteuerung
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const stage = $('#stage');
+const live = $('#live');
+
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on') && typeof v === 'function') n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const c of kids.flat()) if (c !== null && c !== undefined && c !== false) n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return n;
+}
+let liveTimer = 0;
+function announce(msg) {
+  clearTimeout(liveTimer);
+  live.textContent = '';
+  liveTimer = setTimeout(() => { live.textContent = msg; }, 60);
+}
+
+const ui = { mode: 'flash', phase: 'front', played: false, typed: '', result: null, view: 'card', interacted: false, mic: { state: 'idle', transcript: '', msg: '' } };
+
+function resetCardUi() {
+  Speech.stop();
+  Mic.abort();
+  ui.phase = 'front'; ui.played = false; ui.typed = ''; ui.result = null;
+  ui.mic = { state: 'idle', transcript: '', msg: '' };
+}
+
+function setPlaying(on) {
+  document.querySelectorAll('[data-audio]').forEach(b => b.classList.toggle('playing', on && b.dataset.audio === String(Speech.lastKind || '')));
+}
+
+/* ---------- Header, Banner, Tabs, Filter ---------- */
+function renderStats() {
+  const s = computeStats();
+  $('#stStreak').textContent = s.streak;
+  $('#stLearned').textContent = s.learned;
+  $('#stDue').textContent = s.due;
+  $('#stDueLbl').textContent = 'fällig heute · ' + s.fresh + ' neu';
+  $('#stRate').textContent = s.rate;
+}
+
+function renderBanner() {
+  const b = $('#banner');
+  b.replaceChildren();
+  const exportBtn = () => el('button', { class: 'btn small', type: 'button', onclick: exportBackup }, 'Backup exportieren');
+  if (storage.status === 'blocked') {
+    b.append(el('div', { class: 'banner', role: 'alert' },
+      'Lokaler Speicher ist nicht verfügbar (z. B. durch Browser-Einstellungen oder Datenschutzmodus bei file://). Du lernst im Arbeitsspeicher – beim Schließen geht der Stand verloren. Sichere ihn per Export.',
+      el('div', { class: 'row' }, exportBtn())));
+  } else if (storage.status === 'full') {
+    b.append(el('div', { class: 'banner', role: 'alert' },
+      'Speichern fehlgeschlagen (' + storage.detail + ', evtl. Speicher voll). Neue Änderungen liegen nur im Arbeitsspeicher. Exportiere ein Backup.',
+      el('div', { class: 'row' }, exportBtn())));
+  } else if (storage.status === 'corrupt') {
+    b.append(el('div', { class: 'banner bad', role: 'alert' },
+      'Der gespeicherte Lernstand ist beschädigt oder stammt aus einer unbekannten Version: ' + storage.detail + ' Er wurde nicht überschrieben. Du lernst vorerst im Arbeitsspeicher.',
+      el('div', { class: 'row' },
+        el('button', { class: 'btn small', type: 'button', onclick: () => download('satzwerk-defekter-stand-' + dayKey(Date.now()) + '.json', storage.raw || '') }, 'Defekten Stand herunterladen'),
+        exportBtn(),
+        el('button', { class: 'btn small danger', type: 'button', onclick: discardCorrupt }, 'Verwerfen und neu speichern'))));
+  }
+  renderStoreStatus();
+}
+
+async function discardCorrupt() {
+  const a = await ask('Defekten Stand verwerfen?', ['Der beschädigte Speicherstand wird durch deinen aktuellen Stand im Arbeitsspeicher ersetzt. Lade ihn vorher herunter, falls du ihn noch brauchst.'],
+    [{ label: 'Defekten Stand herunterladen', keep: true, action: () => download('satzwerk-defekter-stand-' + dayKey(Date.now()) + '.json', storage.raw || '') },
+     { label: 'Verwerfen', value: 'ok', cls: 'danger' }, { label: 'Abbrechen', value: 'cancel', cls: 'primary' }]);
+  if (a !== 'ok') return;
+  storage.status = 'ok'; storage.raw = null; storage.detail = '';
+  saveDb(); renderBanner(); announce('Neuer Speicherstand angelegt.');
+}
+
+function renderTabs() {
+  document.querySelectorAll('.tab').forEach(t => {
+    const sel = t.dataset.mode === ui.mode;
+    t.setAttribute('aria-selected', String(sel));
+    t.tabIndex = sel ? 0 : -1;
+  });
+  $('#panel').setAttribute('aria-labelledby', 'tab-' + ui.mode);
+}
+
+function renderFilters() {
+  const { packs, levels } = db.settings;
+  const pc = $('#packChips'), lc = $('#levelChips');
+  pc.replaceChildren(...PACKS.map(([id, name]) => {
+    const count = allCards().filter(c => c.pack === id).length;
+    return el('button', { class: 'chip', type: 'button', 'aria-pressed': String(packs.includes(id)), onclick: () => toggleFilter('packs', id) }, name + ' (' + count + ')');
+  }));
+  lc.replaceChildren(...LEVELS.map(l => el('button', { class: 'chip', type: 'button', 'aria-pressed': String(levels.includes(l)), onclick: () => toggleFilter('levels', l) }, l)));
+  const pTxt = packs.length ? packs.map(packName).join(', ') : 'Alle Pakete';
+  const lTxt = levels.length ? levels.join(', ') : 'alle Niveaus';
+  $('#filterSummary').replaceChildren(el('span', null, 'Filter: ', el('b', null, pTxt + ' · ' + lTxt), el('span', { class: 'muted' }, ' (' + filteredCards().length + ' Karten)')));
+}
+
+function toggleFilter(key, val) {
+  const arr = db.settings[key];
+  const i = arr.indexOf(val);
+  if (i >= 0) arr.splice(i, 1); else arr.push(val);
+  saveDb();
+  renderFilters();
+  refreshQueue();
+}
+
+/* ---------- Session-Steuerung ---------- */
+function startNormal() {
+  stopSprintTimer();
+  session = { kind: 'normal', queue: buildQueue('normal'), done: 0, ok: 0, retryId: null, endAt: 0, timer: 0, reason: '' };
+  nextCard();
+}
+
+// Baut die Warteschlange nach Filter-/Kartenänderungen neu, ohne die offene Karte zu verlieren.
+function refreshQueue() {
+  if (session.kind !== 'sprint') session.kind = 'normal';
+  const cur = ui.view === 'card' ? session.queue[0] : null;
+  const q = buildQueue(session.kind);
+  if (cur && q.includes(cur)) {
+    session.queue = [cur, ...q.filter(id => id !== cur)];
+    renderAll(false);
+  } else {
+    session.queue = q;
+    session.retryId = null;
+    nextCard();
+  }
+}
+
+function nextCard() {
+  resetCardUi();
+  while (session.queue.length && !cardIndex.has(session.queue[0])) session.queue.shift();
+  if (session.queue.length) ui.view = 'card';
+  else if (session.kind === 'sprint') { endSprint('Alle fälligen Karten erledigt'); return; }
+  else if (session.retryId && cardIndex.has(session.retryId)) ui.view = 'retry';
+  else ui.view = filteredCards().length ? 'done' : 'empty';
+  renderAll(true);
+  if (ui.view === 'card' && ui.mode === 'listen' && db.settings.autoplay && ui.interacted) playAudio('normal');
+}
+
+function setMode(m, focusTab) {
+  if (!MODES.includes(m)) return;
+  ui.mode = m;
+  db.settings.mode = m;
+  saveDb();
+  resetCardUi();
+  renderAll(!focusTab);
+  if (focusTab) $('#tab-' + m).focus();
+  announce('Modus: ' + { flash: 'Flashcard', type: 'Tipp-Prüfung', listen: 'Hörverständnis' }[m]);
+}
+
+/* ---------- Sprint ---------- */
+const SPRINT_MS = 120000;
+function startSprint() {
+  const q = buildQueue('sprint');
+  stopSprintTimer();
+  resetCardUi();
+  if (!q.length) {
+    session = { kind: 'normal', queue: [], done: 0, ok: 0, retryId: null, endAt: 0, timer: 0, reason: '' };
+    ui.view = 'sprintNone';
+    renderAll(true);
+    return;
+  }
+  session = { kind: 'sprint', queue: q, done: 0, ok: 0, retryId: null, endAt: Date.now() + SPRINT_MS, timer: 0, reason: '' };
+  session.timer = setInterval(tickSprint, 250);
+  announce('Sprint gestartet: 2 Minuten, ' + q.length + ' fällige Karten.');
+  nextCard();
+  tickSprint();
+}
+function tickSprint() {
+  if (session.kind !== 'sprint') return;
+  const left = Math.max(0, session.endAt - Date.now());
+  const sec = Math.ceil(left / 1000);
+  $('#sprintTime').textContent = Math.floor(sec / 60) + ':' + pad(sec % 60);
+  $('#sprintProg').style.width = (left / SPRINT_MS * 100).toFixed(1) + '%';
+  $('#sprintInfo').textContent = session.done + ' bearbeitet · ' + session.ok + ' Treffer · noch ' + session.queue.length + ' fällig';
+  if (left <= 0) endSprint('Zeit abgelaufen');
+}
+function stopSprintTimer() { if (session.timer) clearInterval(session.timer); session.timer = 0; }
+function endSprint(reason) {
+  if (session.kind !== 'sprint') return;
+  stopSprintTimer();
+  resetCardUi();
+  session.kind = 'sprintDone';
+  session.reason = reason;
+  session.queue = [];
+  ui.view = 'sprintEnd';
+  renderAll(true);
+  announce('Sprint beendet: ' + reason + '. ' + session.done + ' Karten bearbeitet, ' + session.ok + ' Treffer.');
+}
+
+/* ---------- Aktionen auf der Karte ---------- */
+const revealed = () => ui.phase === 'revealed';
+const canRate = () => ui.view === 'card' && revealed();
+const audioAllowed = () => ui.view === 'card' && (ui.mode === 'listen' || revealed());
+const micAllowed = () => ui.view === 'card' && (ui.mode === 'flash' || revealed());
+
+function reveal() {
+  if (ui.view !== 'card' || revealed()) return;
+  ui.phase = 'revealed';
+  renderAll(false);
+  focusEl('#answer');
+  const c = current();
+  announce('Aufgedeckt: ' + c.en + (c.alt ? '. Alternative: ' + c.alt : '') + '. Jetzt bewerten mit 1 bis 4.');
+  if (db.settings.autoplay && ui.interacted) playAudio('normal');
+}
+
+function checkTyped() {
+  if (ui.view !== 'card' || ui.mode !== 'type' || revealed()) return;
+  const inp = $('#typeInput');
+  ui.typed = inp ? inp.value : ui.typed;
+  if (!tokens(ui.typed).length) {
+    const m = $('#typeMsg'); if (m) m.textContent = 'Bitte zuerst etwas tippen – oder „Auflösen“ wählen.';
+    announce('Bitte zuerst etwas tippen oder Auflösen wählen.');
+    return;
+  }
+  ui.result = compareAnswer(ui.typed, current());
+  ui.phase = 'revealed';
+  renderAll(false);
+  focusEl('#answer');
+  announce(verdictText(ui.result).text + ' Lösung: ' + current().en + '. Jetzt selbst bewerten mit 1 bis 4.');
+  if (db.settings.autoplay && ui.interacted) playAudio('normal');
+}
+function giveUpTyped() {
+  if (ui.view !== 'card' || ui.mode !== 'type' || revealed()) return;
+  const inp = $('#typeInput');
+  ui.typed = inp ? inp.value : ui.typed;
+  ui.result = tokens(ui.typed).length ? compareAnswer(ui.typed, current()) : null;
+  ui.phase = 'revealed';
+  renderAll(false);
+  focusEl('#answer');
+  announce('Aufgelöst: ' + current().en + '. Jetzt selbst bewerten.');
+  if (db.settings.autoplay && ui.interacted) playAudio('normal');
+}
+
+function playAudio(kind) {
+  const c = current();
+  if (!c || !audioAllowed()) return;
+  if (!Speech.supported) { announce('Sprachausgabe wird von diesem Browser nicht unterstützt.'); return; }
+  Mic.abort();
+  if (ui.mic.state === 'listening') { ui.mic.state = 'idle'; renderMic(); }
+  Speech.lastKind = kind;
+  Speech.speak(c.en, kind === 'slow' ? 0.75 : db.settings.rate);
+  if (ui.mode === 'listen' && !ui.played) {
+    ui.played = true;
+    const r = $('#revealBtn'); if (r) r.classList.add('primary');
+    const p = $('#playBtn'); if (p) p.classList.remove('primary');
+  }
+}
+
+function rate(n) {
+  if (!canRate()) return;
+  const card = current();
+  const now = Date.now();
+  const next = sm2(db.progress[card.id], n, now);
+  db.progress[card.id] = next;
+  const k = dayKey(now);
+  const d = db.stats.days[k] || [0, 0];
+  d[0] += 1; if (n >= 2) d[1] += 1;
+  db.stats.days[k] = d;
+  saveDb();
+  session.queue.shift();
+  session.done += 1; if (n >= 2) session.ok += 1;
+  if (n === 1) {
+    if (session.queue.length || session.kind === 'sprint') session.queue.push(card.id);
+    else session.retryId = card.id;
+  }
+  const label = RATINGS[n - 1].label;
+  announce(label + ' – ' + (n === 1 ? 'kommt in dieser Runde wieder.' : 'nächste Wiederholung in ' + intervalLabel(next.i) + '.'));
+  if (session.kind === 'sprint') { tickSprint(); if (session.kind !== 'sprint') return; }
+  nextCard();
+}
+
+function retryNow() {
+  if (!session.retryId) return;
+  session.queue = [session.retryId];
+  session.retryId = null;
+  nextCard();
+}
+
+/* ---------- Mikrofon ---------- */
+async function toggleMic() {
+  if (!micAllowed()) return;
+  if (!Mic.supported) {
+    ui.mic.msg = 'Dein Browser unterstützt keine Spracherkennung. Übe laut ohne Mikrofon-Check weiter.';
+    renderMic(); announce(ui.mic.msg); return;
+  }
+  if (ui.mic.state === 'listening') { Mic.stop(); return; }
+  if (!db.settings.micNoticeSeen) {
+    const a = await ask('Mikrofon-Check', [
+      'Dein Browser wandelt das Gesprochene in Text um. Dafür kann er das Audio an einen Online-Dienst des Browser-Herstellers senden.',
+      'Diese App speichert weder Aufnahmen noch Transkripte. Angezeigt werden nur die erkannten Wörter im Vergleich zum Zielsatz – das ist keine Aussprachenote.'
+    ], [{ label: 'Verstanden, starten', value: 'ok', cls: 'primary' }, { label: 'Abbrechen', value: 'cancel' }]);
+    if (a !== 'ok') return;
+    db.settings.micNoticeSeen = true;
+    saveDb();
+    if (!micAllowed()) return;
+  }
+  Speech.stop();
+  const cardId = current() && current().id;
+  ui.mic = { state: 'starting', transcript: '', msg: '' };
+  renderMic();
+  Mic.start(db.settings.accent, ev => {
+    if (!current() || current().id !== cardId) return;
+    if (ev.type === 'start') { ui.mic.state = 'listening'; announce('Aufnahme läuft. Sprich jetzt. Stopp mit M.'); }
+    else if (ev.type === 'result') { ui.mic.transcript = ev.text; announce('Erkannt: ' + ev.text); }
+    else if (ev.type === 'error') { ui.mic.state = 'idle'; if (ev.msg) { ui.mic.msg = ev.msg; announce(ev.msg); } }
+    else if (ev.type === 'end') {
+      ui.mic.state = 'idle';
+      if (ev.silent && !ui.mic.msg) { ui.mic.msg = 'Nichts erkannt. Versuch es nochmal oder lerne ohne Mikrofon weiter.'; announce(ui.mic.msg); }
+    }
+    renderMic();
+  });
+}
+
+/* ---------- Karten-Rendering ---------- */
+function focusEl(sel) { const n = $(sel); if (n) n.focus({ preventScroll: false }); }
+
+function metaRow(card) {
+  const p = db.progress[card.id];
+  const hide = ui.mode === 'listen' && !revealed();
+  const left = session.queue.length;
+  return el('div', { class: 'meta' },
+    el('span', { class: 'pill' }, packName(card.pack)),
+    el('span', { class: 'pill' }, card.level),
+    p ? el('span', { class: 'pill' }, p.r ? 'Wiederholung' : 'Nachlernen') : el('span', { class: 'pill new' }, 'Neu'),
+    card.reg && !hide ? el('span', { class: 'pill' }, card.reg) : null,
+    el('span', { class: 'count' }, (session.kind === 'sprint' ? 'Sprint · ' : '') + 'noch ' + left + ' in dieser Runde'));
+}
+
+function audioRow() {
+  const dis = !Speech.supported;
+  return el('div', { class: 'row' },
+    el('button', { class: 'btn', type: 'button', 'data-audio': 'normal', disabled: dis, 'aria-keyshortcuts': 'A', onclick: () => playAudio('normal') }, '▶ Anhören ', el('kbd', { 'aria-hidden': 'true' }, 'A')),
+    el('button', { class: 'btn', type: 'button', 'data-audio': 'slow', disabled: dis, 'aria-keyshortcuts': 'S', onclick: () => playAudio('slow') }, 'Langsam 0,75× ', el('kbd', { 'aria-hidden': 'true' }, 'S')),
+    dis ? el('span', { class: 'hint' }, 'Keine Sprachausgabe in diesem Browser.') : null);
+}
+
+function solutionBlock(card, opts) {
+  return el('div', { class: 'answer', id: 'answer', tabindex: '-1', 'aria-label': 'Lösung' },
+    el('div', null, el('p', { class: 'label' }, 'Englisch'), el('p', { class: 'en', lang: 'en' }, card.en)),
+    opts && opts.showDe ? el('div', null, el('p', { class: 'label' }, 'Deutsch'), el('p', { class: 'de small' }, card.de)) : null,
+    audioRow(),
+    card.alt ? el('div', null, el('p', { class: 'label' }, 'Alternative'), el('p', { class: 'block', lang: 'en' }, card.alt)) : null,
+    card.why ? el('div', null, el('p', { class: 'label' }, 'Warum so?'), el('p', { class: 'why' }, card.why)) : null);
+}
+
+function verdictText(r) {
+  if (!r) return { cls: 'neutral', text: 'Ohne Eingabe aufgelöst.' };
+  const which = r.target === 'alt' ? ' (passt zur hinterlegten Alternative)' : '';
+  if (r.status === 'exact') return { cls: 'ok', text: '✓ Richtig' + which + '.' };
+  if (r.status === 'typo') return { cls: 'typo', text: '≈ Fast richtig – nur kleine Tippfehler' + which + '.' };
+  return { cls: 'bad', text: '✗ Abweichungen' + (r.target === 'alt' ? ' (verglichen mit der Alternative)' : '') + '. Ist deine Version trotzdem plausibel, bewerte dich selbst.' };
+}
+
+// Zeigt die Wort-Ausrichtung mit sichtbaren Symbolen und Screenreader-Texten (nicht nur Farbe).
+function diffView(ops, kind) {
+  const L = kind === 'mic'
+    ? { miss: 'nicht erkannt', extra: 'zusätzlich erkannt', sub: 'anders erkannt', typo: 'ähnlich erkannt', eq: 'erkannt' }
+    : { miss: 'fehlt', extra: 'zusätzlich', sub: 'ersetzt', typo: 'Tippfehler', eq: 'richtig' };
+  const p = el('p', { class: 'diff', lang: 'en' });
+  for (const o of ops) {
+    if (o.t === 'eq') p.append(el('span', { class: 'w eq' }, o.w), ' ');
+    else if (o.t === 'miss') p.append(el('span', { class: 'w miss', title: L.miss }, el('span', { class: 'sr-only' }, '(' + L.miss + ': '), o.w, el('span', { class: 'sr-only' }, ')')), ' ');
+    else if (o.t === 'extra') p.append(el('span', { class: 'w extra', title: L.extra }, el('span', { class: 'sr-only' }, '(' + L.extra + ': '), o.got, el('span', { class: 'sr-only' }, ')')), ' ');
+    else if (o.t === 'sub') p.append(el('span', { class: 'w sub', title: L.sub }, el('span', { class: 'sr-only' }, '(' + L.sub + ': '), el('s', null, o.got), ' → ' + o.w, el('span', { class: 'sr-only' }, ')')), ' ');
+    else if (o.t === 'typo') p.append(el('span', { class: 'w typo', title: L.typo }, el('span', { class: 'sr-only' }, '(' + L.typo + ': '), el('u', null, o.got), ' → ' + o.w, el('span', { class: 'sr-only' }, ')')), ' ');
+  }
+  const legend = kind === 'mic'
+    ? '+ nicht erkannt · − zusätzlich erkannt · → anders erkannt'
+    : '+ fehlt · − zusätzlich · durchgestrichen → ersetzt · Wellenlinie → Tippfehler';
+  return el('div', null, p, el('p', { class: 'legend' }, legend));
+}
+
+function micBox() {
+  const box = el('div', { class: 'micbox', id: 'micBox' });
+  fillMic(box);
+  return box;
+}
+function renderMic() { const b = $('#micBox'); if (b) fillMic(b); }
+function fillMic(box) {
+  box.replaceChildren();
+  if (!micAllowed()) return;
+  if (!Mic.supported) {
+    box.append(el('p', { class: 'hint' }, 'Mikrofon-Check: In diesem Browser nicht verfügbar. Sprich den Satz einfach laut – das Lernen funktioniert genauso.'));
+    return;
+  }
+  const listening = ui.mic.state === 'listening' || ui.mic.state === 'starting';
+  box.append(el('div', { class: 'row' },
+    el('button', { class: 'btn', type: 'button', 'aria-keyshortcuts': 'M', 'aria-pressed': String(listening), onclick: toggleMic },
+      listening ? '■ Aufnahme stoppen ' : '🎙 Mikrofon-Check ', el('kbd', { 'aria-hidden': 'true' }, 'M')),
+    listening ? el('span', { class: 'rec' }, ui.mic.state === 'starting' ? 'Startet …' : 'Aufnahme läuft') : null));
+  if (ui.mic.msg) box.append(el('p', { class: 'note warn', role: 'status' }, ui.mic.msg));
+  if (ui.mic.transcript) {
+    box.append(el('p', { class: 'hint' }, 'Erkannt: „', el('span', { lang: 'en' }, ui.mic.transcript), '“'));
+    if (revealed()) {
+      const r = compareAnswer(ui.mic.transcript, current());
+      const head = r.status === 'exact' ? 'Alle Wörter erkannt' : r.status === 'typo' ? 'Fast alle Wörter erkannt' : 'Einige Wörter wurden anders oder nicht erkannt';
+      box.append(el('p', { class: 'hint' }, head + (r.target === 'alt' ? ' (verglichen mit der Alternative)' : '') + '. Das ist ein Abgleich der Erkennung, keine Aussprachenote.'));
+      box.append(diffView(r.ops, 'mic'));
+    } else {
+      box.append(el('p', { class: 'hint' }, 'Der Vergleich erscheint nach dem Aufdecken.'));
+    }
+  } else if (!listening && !ui.mic.msg) {
+    box.append(el('p', { class: 'hint' }, revealed() ? 'Optional: Satz nachsprechen und prüfen, welche Wörter erkannt werden.' : 'Optional: Satz laut sagen, während das Mikrofon läuft – Vergleich nach dem Aufdecken.'));
+  }
+}
+
+function voiceNoteEl() {
+  const n = el('div', { id: 'voiceNote' });
+  fillVoiceNote(n);
+  return n;
+}
+function fillVoiceNote(n) {
+  n.replaceChildren();
+  if (ui.mode !== 'listen' || ui.view !== 'card') return;
+  const noVoice = !Speech.supported || (Speech.settled && !Speech.hasEnglish());
+  if (!noVoice) return;
+  n.append(el('div', { class: 'note warn', role: 'status' },
+    Speech.supported ? 'Keine englische Stimme gefunden. Der Hörmodus braucht Sprachausgabe.' : 'Dieser Browser hat keine Sprachausgabe. Der Hörmodus braucht sie.',
+    el('div', { class: 'row', style: 'margin-top:8px' },
+      el('button', { class: 'btn small primary', type: 'button', onclick: () => setMode('flash') }, 'Zum Flashcard-Modus wechseln'))));
+}
+function onVoicesChanged() {
+  const n = $('#voiceNote'); if (n) fillVoiceNote(n);
+  renderVoiceStatus();
+}
+
+function renderCard(card) {
+  const box = el('article', { class: 'cardbody', id: 'cardMain', tabindex: '-1', 'aria-label': ui.mode === 'listen' && !revealed() ? 'Hörkarte' : 'Lernkarte' });
+  box.append(metaRow(card));
+
+  if (ui.mode === 'flash') {
+    if (card.sit) box.append(el('p', { class: 'sit' }, card.sit));
+    box.append(el('p', { class: revealed() ? 'de small' : 'de' }, card.de));
+    if (!revealed()) {
+      box.append(el('p', { class: 'hint' }, 'Sag den Satz laut auf Englisch – dann aufdecken.'));
+      box.append(el('div', { class: 'row' }, el('button', { class: 'btn primary', id: 'revealBtn', type: 'button', onclick: reveal }, 'Aufdecken ', el('kbd', { 'aria-hidden': 'true' }, 'Leertaste'))));
+    } else {
+      box.append(solutionBlock(card));
+    }
+    box.append(micBox());
+  }
+
+  if (ui.mode === 'type') {
+    if (card.sit) box.append(el('p', { class: 'sit' }, card.sit));
+    box.append(el('p', { class: revealed() ? 'de small' : 'de', id: 'typePrompt' }, card.de));
+    const inp = el('input', { type: 'text', id: 'typeInput', class: 'grow', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', lang: 'en', enterkeyhint: 'done', maxlength: '300', 'aria-describedby': 'typePrompt', placeholder: 'Englisch tippen …', readonly: revealed() });
+    inp.value = ui.typed;
+    inp.addEventListener('input', () => { ui.typed = inp.value; const m = $('#typeMsg'); if (m) m.textContent = ''; });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); checkTyped(); }
+      else if (e.key === 'Escape') { inp.blur(); focusEl('#cardMain'); }
+    });
+    box.append(el('label', { for: 'typeInput', class: 'label' }, 'Deine Übersetzung'), inp);
+    if (!revealed()) {
+      box.append(el('p', { class: 'hint', id: 'typeMsg', role: 'status' }));
+      box.append(el('div', { class: 'row' },
+        el('button', { class: 'btn primary', type: 'button', onclick: checkTyped }, 'Prüfen ', el('kbd', { 'aria-hidden': 'true' }, 'Enter')),
+        el('button', { class: 'btn', type: 'button', onclick: giveUpTyped }, 'Auflösen')));
+    } else {
+      const v = verdictText(ui.result);
+      const ans = solutionBlock(card);
+      const fb = el('div', null, el('p', { class: 'verdict ' + v.cls }, v.text));
+      if (ui.result && ui.result.status !== 'exact') fb.append(diffView(ui.result.ops, 'type'));
+      ans.prepend(fb);
+      box.append(ans);
+      box.append(micBox());
+    }
+  }
+
+  if (ui.mode === 'listen') {
+    if (!revealed()) {
+      box.append(el('p', { class: 'hint' }, 'Hör zu, versteh den Satz – dann aufdecken und nachsprechen.'));
+      box.append(el('button', { class: 'btn bigplay ' + (ui.played ? '' : 'primary'), id: 'playBtn', type: 'button', 'data-audio': 'normal', onclick: () => playAudio('normal'), disabled: !Speech.supported }, '▶ Abspielen ', el('kbd', { 'aria-hidden': 'true' }, 'Leertaste')));
+      box.append(el('div', { class: 'row' },
+        el('button', { class: 'btn', type: 'button', 'data-audio': 'normal', onclick: () => playAudio('normal'), disabled: !Speech.supported }, 'Wiederholen ', el('kbd', { 'aria-hidden': 'true' }, 'A')),
+        el('button', { class: 'btn', type: 'button', 'data-audio': 'slow', onclick: () => playAudio('slow'), disabled: !Speech.supported }, 'Langsam ', el('kbd', { 'aria-hidden': 'true' }, 'S')),
+        el('span', { class: 'spacer' }),
+        el('button', { class: 'btn' + (ui.played ? ' primary' : ''), id: 'revealBtn', type: 'button', onclick: reveal }, 'Aufdecken')));
+      box.append(voiceNoteEl());
+    } else {
+      const ans = solutionBlock(card, { showDe: true });
+      if (card.sit) ans.append(el('p', { class: 'sit' }, 'Situation: ' + card.sit));
+      box.append(ans);
+      box.append(el('p', { class: 'hint' }, 'Jetzt nachsprechen (Shadowing): anhören, direkt im gleichen Rhythmus mitsprechen.'));
+      box.append(micBox());
+    }
+  }
+  return box;
+}
+
+function nextDueText() {
+  const now = Date.now();
+  const dues = filteredCards().map(c => db.progress[c.id]).filter(p => p && p.due > now).map(p => p.due);
+  if (!dues.length) return '';
+  const t = Math.min(...dues);
+  const days = Math.round((startOfDay(t) - startOfDay(now)) / 86400000);
+  return 'Nächste Wiederholung: ' + (days <= 0 ? 'heute' : days === 1 ? 'morgen' : 'in ' + days + ' Tagen') + '.';
+}
+
+function renderOther() {
+  const box = el('div', { class: 'empty', id: 'cardMain', tabindex: '-1' });
+  const btn = (label, fn, cls) => el('button', { class: 'btn ' + (cls || ''), type: 'button', onclick: fn }, label);
+  if (ui.view === 'done') {
+    box.append(el('h2', null, 'Für jetzt erledigt'),
+      el('p', { class: 'hint' }, 'Im aktuellen Filter ist nichts mehr fällig und es gibt keine neuen Karten. ' + nextDueText()),
+      el('div', { class: 'row' }, btn('Filter ändern', () => { $('#filterDetails').open = true; $('#filterSummary').focus(); }), btn('Eigene Karte anlegen', () => openCards(true))));
+  } else if (ui.view === 'empty') {
+    const humorOnly = db.settings.packs.length === 1 && db.settings.packs[0] === 'humor';
+    box.append(el('h2', null, humorOnly ? 'Noch keine Sprüche' : 'Keine Karten im Filter'),
+      el('p', { class: 'hint' }, humorOnly
+        ? 'Das Paket „Direkte Sprüche/Humor“ ist für deine eigenen Karten gedacht und noch leer. Leg die erste an – zum Beispiel einen Spruch, den du wirklich benutzen würdest.'
+        : 'Für diese Kombination aus Paket und Niveau gibt es keine Karten. Lege eine eigene an oder ändere den Filter.'),
+      el('div', { class: 'row' }, btn('Eigene Karte anlegen', () => openCards(true), 'primary'), btn('Filter zurücksetzen', resetFilters)));
+  } else if (ui.view === 'retry') {
+    box.append(el('h2', null, 'Eine Karte ist noch offen'),
+      el('p', { class: 'hint' }, 'Du hast sie mit „Nochmal“ bewertet und sonst ist nichts mehr übrig.'),
+      el('div', { class: 'row' }, btn('Jetzt erneut versuchen', retryNow, 'primary'), btn('Für heute beenden', () => { session.retryId = null; nextCard(); })));
+  } else if (ui.view === 'sprintEnd') {
+    box.append(el('h2', null, 'Sprint beendet – ' + session.reason),
+      el('p', { class: 'en' }, session.done + ' bearbeitet · ' + session.ok + ' Treffer'),
+      el('p', { class: 'hint' }, 'Treffer = Schwer, Gut oder Einfach (Selbstbewertung). Eine offene, unbewertete Karte bleibt unverändert.'),
+      el('div', { class: 'row' }, btn('Normal weiterlernen', startNormal, 'primary'), btn('Neuer Sprint', startSprint)));
+  } else if (ui.view === 'sprintNone') {
+    box.append(el('h2', null, 'Keine fälligen Wiederholungen'),
+      el('p', { class: 'hint' }, 'Der Sprint nimmt nur bereits gelernte, jetzt fällige Karten im gewählten Filter. ' + nextDueText()),
+      el('div', { class: 'row' }, btn('Normal lernen', startNormal, 'primary')));
+  }
+  return box;
+}
+
+function resetFilters() { db.settings.packs = []; db.settings.levels = []; saveDb(); renderFilters(); refreshQueue(); }
+
+function renderRating() {
+  const c = ui.view === 'card' ? current() : null;
+  const enabled = canRate();
+  document.querySelectorAll('.rate').forEach(b => {
+    const n = Number(b.dataset.r);
+    b.disabled = !enabled;
+    $('#rp' + n).textContent = c ? previewFor(c, n) : '–';
+  });
+  $('#rateHint').textContent = ui.view !== 'card' ? '' : enabled ? 'Wie gut saß der Satz? (1–4)' : (ui.mode === 'type' ? 'Bewertung nach dem Prüfen oder Auflösen' : 'Bewertung nach dem Aufdecken');
+}
+
+function renderAll(focusCard) {
+  renderStats();
+  renderTabs();
+  const inSprint = session.kind === 'sprint';
+  $('#sprintBar').hidden = !inSprint;
+  $('#btnSprint').hidden = inSprint;
+  const c = current();
+  stage.replaceChildren(ui.view === 'card' && c ? renderCard(c) : renderOther());
+  renderRating();
+  if (focusCard) {
+    if (ui.view === 'card' && ui.mode === 'type' && !revealed() && (ui.interacted || matchMedia('(pointer:fine)').matches)) focusEl('#typeInput');
+    else if (ui.interacted) focusEl('#cardMain');
+  }
+}
+
+/* ---------- Dialoge ---------- */
+function ask(title, paragraphs, buttons) {
+  return new Promise(resolve => {
+    const d = $('#dlgAsk');
+    $('#hAsk').textContent = title;
+    $('#askText').replaceChildren(...paragraphs.map(t => typeof t === 'string' ? el('p', { style: 'margin:0' }, t) : t));
+    $('#askButtons').replaceChildren(...buttons.map(b => el('button', {
+      class: 'btn ' + (b.cls || ''), type: 'button',
+      onclick: () => { if (b.keep) b.action(); else d.close(b.value); }
+    }, b.label)));
+    d.returnValue = '';
+    d.addEventListener('close', () => resolve(d.returnValue || 'cancel'), { once: true });
+    d.showModal();
+    const def = $('#askButtons .primary') || $('#askButtons button');
+    if (def) def.focus();
+  });
+}
+
+document.querySelectorAll('dialog [data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => { if (!document.querySelector('dialog[open]')) { renderAll(false); focusEl(ui.view === 'card' && ui.mode === 'type' && !revealed() ? '#typeInput' : '#cardMain'); } }));
+
+/* Einstellungen */
+function renderVoiceStatus() {
+  const s = $('#voiceStatus');
+  if (!Speech.supported) { s.textContent = 'Sprachausgabe: von diesem Browser nicht unterstützt.'; return; }
+  if (!Speech.settled) { s.textContent = 'Stimmen werden geladen …'; return; }
+  const p = Speech.pick(db.settings.accent);
+  if (!p) { s.textContent = 'Keine englische Stimme gefunden. Installiere ggf. eine englische Stimme im Betriebssystem.'; return; }
+  s.textContent = p.exact
+    ? 'Stimme: ' + p.voice.name + ' (' + p.voice.lang + ')'
+    : 'Abweichender Akzent: ' + p.voice.name + ' (' + p.voice.lang + ') – keine ' + db.settings.accent + '-Stimme verfügbar.';
+}
+function renderStoreStatus() {
+  const t = { ok: 'Lernstand wird lokal in diesem Browser gespeichert.', blocked: 'Speicher blockiert – nur Arbeitsspeicher. Exportiere regelmäßig!', full: 'Speichern zuletzt fehlgeschlagen – exportiere ein Backup.', corrupt: 'Alter Speicherstand defekt und unangetastet – aktueller Stand nur im Arbeitsspeicher.' }[storage.status];
+  $('#storeStatus').textContent = t + ' ' + db.custom.length + ' eigene Karten, ' + Object.keys(db.progress).length + ' Karten mit Lernstand.';
+}
+function fillSettings() {
+  const d = $('#dlgSettings');
+  d.querySelectorAll('input[name=accent]').forEach(r => { r.checked = r.value === db.settings.accent; });
+  d.querySelectorAll('input[name=rate]').forEach(r => { r.checked = Number(r.value) === db.settings.rate; });
+  $('#optAutoplay').checked = db.settings.autoplay;
+  $('#micStatus').textContent = Mic.supported ? 'Mikrofon-Check: verfügbar (startet nur auf Knopfdruck bzw. Taste M).' : 'Mikrofon-Check: von diesem Browser nicht unterstützt – Lernen funktioniert ohne.';
+  $('#importMsg').replaceChildren();
+  renderVoiceStatus(); renderStoreStatus();
+}
+function openSettings() {
+  fillSettings();
+  Speech.stop(); Mic.abort(); ui.mic.state = 'idle';
+  $('#dlgSettings').showModal();
+}
+$('#dlgSettings').addEventListener('change', e => {
+  const t = e.target;
+  if (t.name === 'accent' && (t.value === 'en-US' || t.value === 'en-GB')) db.settings.accent = t.value;
+  else if (t.name === 'rate' && RATES.includes(Number(t.value))) db.settings.rate = Number(t.value);
+  else if (t.id === 'optAutoplay') db.settings.autoplay = t.checked;
+  else return;
+  saveDb(); renderVoiceStatus();
+});
+$('#btnVoiceTest').addEventListener('click', () => { Speech.lastKind = ''; if (!Speech.speak('Hi there! This is how I sound.', db.settings.rate)) renderVoiceStatus(); });
+$('#btnExport').addEventListener('click', exportBackup);
+$('#btnImport').addEventListener('click', () => { $('#fileImport').value = ''; $('#fileImport').click(); });
+$('#fileImport').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0];
+  if (f) await importFile(f);
+});
+
+function showImportErrors(errors) {
+  $('#importMsg').replaceChildren(el('div', { class: 'banner bad' },
+    'Import abgebrochen – dein aktueller Stand bleibt unverändert.', el('ul', { class: 'errors' }, ...errors.map(x => el('li', null, x)))));
+  announce('Import abgebrochen. Aktueller Stand unverändert.');
+}
+async function importFile(file) {
+  if (file.size > LIMITS.importBytes) { showImportErrors(['Datei ist größer als 5 MB.']); return; }
+  let text;
+  try { text = await file.text(); } catch (e) { showImportErrors(['Datei konnte nicht gelesen werden.']); return; }
+  return importText(text);
+}
+async function importText(text) {
+  let parsed;
+  try { parsed = JSON.parse(text); } catch (e) { showImportErrors(['Kein gültiges JSON.']); return false; }
+  const v = validateDb(parsed);
+  if (!v.ok) { showImportErrors(v.errors); return false; }
+  const data = v.data;
+  const a = await ask('Backup importieren?', [
+    'Das Backup ist gültig: ' + data.custom.length + ' eigene Karten, ' + Object.keys(data.progress).length + ' Karten mit Lernstand, ' + Object.keys(data.stats.days).length + ' Lerntage, Einstellungen.',
+    'Dein aktueller Stand wird vollständig ersetzt. Sichere ihn vorher, falls du ihn behalten willst.'
+  ], [
+    { label: 'Aktuellen Stand exportieren', keep: true, action: exportBackup },
+    { label: 'Ersetzen', value: 'ok', cls: 'danger' },
+    { label: 'Abbrechen', value: 'cancel', cls: 'primary' }
+  ]);
+  if (a !== 'ok') { $('#importMsg').replaceChildren(el('p', { class: 'hint' }, 'Import abgebrochen – nichts geändert.')); return false; }
+  db = data;
+  if (storage.status === 'corrupt') { storage.status = 'ok'; storage.raw = null; storage.detail = ''; }
+  saveDb();
+  rebuildIndex();
+  ui.mode = db.settings.mode;
+  renderBanner(); renderFilters();
+  startNormal();
+  fillSettings();
+  $('#importMsg').replaceChildren(el('p', { class: 'verdict ok' }, '✓ Backup importiert.'));
+  announce('Backup importiert.');
+  return true;
+}
+
+/* Eigene Karten (CRUD) */
+let editingId = null;
+function openCards(newCard) {
+  Speech.stop(); Mic.abort(); ui.mic.state = 'idle';
+  const d = $('#dlgCards');
+  if (!d.open) d.showModal();
+  if (newCard) showForm(null); else showList();
+}
+function showList() {
+  editingId = null;
+  $('#cardForm').hidden = true;
+  $('#cardsListView').hidden = false;
+  renderCardList();
+  $('#cardSearch').focus();
+}
+function renderCardList() {
+  const q = $('#cardSearch').value.trim().toLowerCase();
+  const items = db.custom.filter(c => !q || [c.de, c.en, c.alt, c.sit, c.why, packName(c.pack)].some(t => t && t.toLowerCase().includes(q)));
+  $('#cardsCount').textContent = db.custom.length ? items.length + ' von ' + db.custom.length + ' eigenen Karten' : 'Noch keine eigenen Karten.';
+  $('#cardsList').replaceChildren(...items.map(c => el('li', null,
+    el('div', { class: 'txt' }, el('b', { lang: 'en' }, c.en), el('span', null, c.de + ' · ' + packName(c.pack) + ' · ' + c.level)),
+    el('button', { class: 'btn small', type: 'button', 'aria-label': 'Bearbeiten: ' + c.en, onclick: () => showForm(c.id) }, 'Bearbeiten'),
+    el('button', { class: 'btn small danger', type: 'button', 'aria-label': 'Löschen: ' + c.en, onclick: () => deleteCard(c.id) }, 'Löschen'))));
+}
+$('#cardSearch').addEventListener('input', renderCardList);
+$('#btnNewCard').addEventListener('click', () => showForm(null));
+$('#btnFormCancel').addEventListener('click', showList);
+
+function showForm(id) {
+  editingId = id;
+  const c = id ? db.custom.find(x => x.id === id) : null;
+  $('#cardsListView').hidden = true;
+  $('#cardForm').hidden = false;
+  $('#formTitle').textContent = c ? 'Karte bearbeiten' : 'Neue Karte';
+  const pack = $('#fPack'), level = $('#fLevel');
+  pack.replaceChildren(...PACKS.map(([pid, name]) => el('option', { value: pid }, name)));
+  level.replaceChildren(...LEVELS.map(l => el('option', { value: l }, l)));
+  const defPack = db.settings.packs.length === 1 ? db.settings.packs[0] : 'humor';
+  pack.value = c ? c.pack : defPack;
+  level.value = c ? c.level : 'B1';
+  $('#fSit').value = c ? c.sit : '';
+  $('#fDe').value = c ? c.de : '';
+  $('#fEn').value = c ? c.en : '';
+  $('#fAlt').value = c ? c.alt : '';
+  $('#fWhy').value = c ? c.why : '';
+  $('#fReg').value = c ? c.reg : '';
+  const hasProg = !!(c && db.progress[c.id]);
+  $('#fProgress').hidden = !hasProg;
+  document.querySelectorAll('input[name=keepProgress]').forEach(r => { r.checked = r.value === 'keep'; });
+  $('#formErrors').replaceChildren();
+  $('#fDe').focus();
+}
+
+$('#cardForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const errs = [];
+  const fields = { pack: $('#fPack').value, level: $('#fLevel').value, sit: $('#fSit').value, de: $('#fDe').value, en: $('#fEn').value, alt: $('#fAlt').value, why: $('#fWhy').value, reg: $('#fReg').value };
+  const card = sanitizeCardFields(fields, m => errs.push(m));
+  if (!card) { $('#formErrors').replaceChildren(...errs.map(m => el('li', null, m))); return; }
+  if (editingId) {
+    const i = db.custom.findIndex(x => x.id === editingId);
+    if (i < 0) { showList(); return; }
+    card.id = editingId;
+    db.custom[i] = card;
+    const keep = (document.querySelector('input[name=keepProgress]:checked') || {}).value !== 'reset';
+    if (!keep) delete db.progress[editingId];
+    announce('Karte gespeichert' + (keep ? '' : ', Lernstand zurückgesetzt') + '.');
+  } else {
+    if (db.custom.length >= LIMITS.custom) { $('#formErrors').replaceChildren(el('li', null, 'Maximal ' + LIMITS.custom + ' eigene Karten.')); return; }
+    let id;
+    do { id = 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); } while (cardIndex.has(id));
+    card.id = id;
+    db.custom.push(card);
+    announce('Neue Karte angelegt.');
+  }
+  saveDb();
+  rebuildIndex();
+  renderFilters();
+  refreshQueue();
+  renderStoreStatus();
+  showList();
+});
+
+async function deleteCard(id) {
+  const c = db.custom.find(x => x.id === id);
+  if (!c) return;
+  const a = await ask('Karte löschen?', [el('p', { style: 'margin:0', lang: 'en' }, '„' + c.en + '“'), 'Karte und ihr Lernstand werden endgültig gelöscht.'],
+    [{ label: 'Löschen', value: 'ok', cls: 'danger' }, { label: 'Abbrechen', value: 'cancel', cls: 'primary' }]);
+  if (a === 'ok') {
+    db.custom = db.custom.filter(x => x.id !== id);
+    delete db.progress[id];
+    session.queue = session.queue.filter(x => x !== id);
+    if (session.retryId === id) session.retryId = null;
+    saveDb();
+    rebuildIndex();
+    renderFilters();
+    refreshQueue();
+    announce('Karte gelöscht.');
+  }
+  if (!$('#dlgCards').open) $('#dlgCards').showModal();
+  showList();
+}
+
+/* ---------- Ereignisse & Tastatur ---------- */
+$('#btnSettings').addEventListener('click', openSettings);
+$('#btnCards').addEventListener('click', () => openCards(false));
+$('#btnSprint').addEventListener('click', startSprint);
+$('#btnSprintStop').addEventListener('click', () => endSprint('vorzeitig beendet'));
+$('#btnFilterReset').addEventListener('click', resetFilters);
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => setMode(t.dataset.mode));
+  t.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const i = MODES.indexOf(ui.mode);
+    setMode(MODES[(i + (e.key === 'ArrowRight' ? 1 : MODES.length - 1)) % MODES.length], true);
+  });
+});
+document.querySelectorAll('.rate').forEach(b => b.addEventListener('click', () => rate(Number(b.dataset.r))));
+
+const markInteracted = () => { ui.interacted = true; };
+window.addEventListener('pointerdown', markInteracted, { capture: true });
+window.addEventListener('keydown', markInteracted, { capture: true });
+
+document.addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.isComposing) return;
+  if (document.querySelector('dialog[open]')) return;
+  const t = e.target;
+  if (t && t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+  if (e.ctrlKey || e.metaKey) return;
+
+  if (e.altKey) {
+    const m = { Digit1: 'flash', Digit2: 'type', Digit3: 'listen', Numpad1: 'flash', Numpad2: 'type', Numpad3: 'listen' }[e.code];
+    if (m) { e.preventDefault(); setMode(m); }
+    return;
+  }
+  const onControl = t && t.closest && t.closest('button, a, summary, label');
+  if (e.key === ' ' || e.code === 'Space') {
+    if (onControl || e.repeat) return;
+    if (ui.view !== 'card') return;
+    e.preventDefault();
+    if (ui.mode === 'flash') { if (!revealed()) reveal(); else playAudio('normal'); }
+    else if (ui.mode === 'listen') {
+      if (revealed()) playAudio('normal');
+      else if (!ui.played && Speech.usable()) playAudio('normal');
+      else reveal();
+    } else if (ui.mode === 'type') {
+      if (revealed()) playAudio('normal'); else focusEl('#typeInput');
+    }
+    return;
+  }
+  if (e.repeat || e.shiftKey && !/^[1-4]$/.test(e.key)) return;
+  const k = e.key.toLowerCase();
+  if (k === 'a') { if (audioAllowed()) { e.preventDefault(); playAudio('normal'); } }
+  else if (k === 's') { if (audioAllowed()) { e.preventDefault(); playAudio('slow'); } }
+  else if (k === 'm') { if (micAllowed()) { e.preventDefault(); toggleMic(); } }
+  else if (/^[1-4]$/.test(e.key)) { if (canRate()) { e.preventDefault(); rate(Number(e.key)); } }
+});
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) { Speech.stop(); if (ui.mic.state !== 'idle') { Mic.abort(); ui.mic.state = 'idle'; renderMic(); } } });
+
+/* ---------- Start ---------- */
+loadDb();
+rebuildIndex();
+ui.mode = db.settings.mode;
+renderBanner();
+renderFilters();
+Speech.init();
+startNormal();
+
+// Offline-Fähigkeit, sobald die App über HTTPS (oder localhost) läuft; bei file:// bewusst nicht.
+if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* App läuft auch ohne */ }); });
+}
+
+})();
+</script>
+</body>
+</html>
