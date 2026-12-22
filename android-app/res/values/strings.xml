@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Glas-Widgets</string>
+    <color name="ink">#FFFFFF</color>
+    <color name="soft">#DDDDDD</color>
+    <color name="icon_bg">#0E0E0E</color>
+</resources>
