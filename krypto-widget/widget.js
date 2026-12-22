@@ -1,5 +1,5 @@
-// Five coins in euro, with their change over 24 hours. Data: CoinGecko, public, no key.
-const COINS = [["bitcoin", "BTC", "Bitcoin"], ["ripple", "XRP", "XRP"], ["solana", "SOL", "Solana"], ["ondo-finance", "ONDO", "Ondo"], ["kaspa", "KAS", "Kaspa"]];
+// Four coins in euro, with their change over 24 hours. Data: CoinGecko, public, no key.
+const COINS = [["bitcoin", "BTC", "Bitcoin"], ["solana", "SOL", "Solana"], ["ondo-finance", "ONDO", "Ondo"], ["kaspa", "KAS", "Kaspa"]];
 const API = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=eur&ids=" + COINS.map(c => c[0]).join(",") + "&sparkline=true";
 const LANG = "de-DE", M = Modifier, P = ColorProvider, { Normal, SemiBold, Bold } = FontWeight, middle = Alignment.CenterVertically;
 const K = { ground: P("#161616", "#0E0E0E"), ink: P("#FFFFFF", "#FFFFFF"), soft: P("#B8B8B8", "#B0B0B0"), up: P("#63D45A", "#63D45A"), down: P("#FF6B66", "#FF6B66") };
